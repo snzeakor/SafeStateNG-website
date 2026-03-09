@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Verify — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+  .nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+  .nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+  .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:8px;padding:7px 14px;transition:all .2s}
+  .nav-back:hover{color:var(--text);border-color:var(--blue2)}
+  .page-hero{padding:140px 5% 80px;max-width:900px;margin:0 auto}
+  .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+  .page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--green)}
+  .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:20px}
+  .page-hero h1 em{font-style:normal;color:var(--green)}
+  .page-hero .lead{font-size:18px;color:var(--sub);max-width:600px;line-height:1.7}
+  .content{max-width:800px;margin:0 auto;padding:0 5% 100px}
+  .content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:48px 0 14px}
+  .content p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:16px}
+  .content ul{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:16px;padding-left:0;list-style:none}
+  .content ul li{padding:7px 0 7px 22px;position:relative;border-bottom:1px solid var(--border)}
+  .content ul li:last-child{border-bottom:none}
+  .content ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:48px 0}
+  /* Pipeline steps */
+  .pipeline{display:flex;flex-direction:column;gap:0;margin:36px 0}
+  .pipeline-step{display:flex;gap:20px;align-items:flex-start;padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:0;position:relative}
+  .pipeline-step:first-child{border-radius:14px 14px 0 0}
+  .pipeline-step:last-child{border-radius:0 0 14px 14px}
+  .pipeline-step:not(:last-child){border-bottom:none}
+  .step-num{width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;color:var(--green);flex-shrink:0;margin-top:2px}
+  .step-content h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;color:var(--text);margin-bottom:8px}
+  .step-content p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
+  /* Confidence levels */
+  .conf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}
+  .conf-card{background:var(--surface);border-radius:12px;padding:20px;border:1px solid var(--border)}
+  .conf-label{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .conf-card p{color:var(--sub);font-size:13px;line-height:1.6;margin:0}
+  /* Sources */
+  .source-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:24px 0}
+  .source-item{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:11px 14px}
+  .s-abbr{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+  .s-name{font-size:13px;font-weight:600;color:var(--sub)}
+  .warning-box{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:22px 24px;margin:32px 0}
+  .warning-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--amber);margin-bottom:8px}
+  .warning-box p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
+  footer{border-top:1px solid var(--border);padding:40px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer p{color:var(--muted);font-size:12px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <a class="nav-back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Transparency</div>
+  <h1>How We<br><em>Verify</em></h1>
+  <p class="lead">Trust is the foundation of every security platform. Here is exactly how we collect, assess, and rate every piece of information on SafeStateNG — so you can decide how much weight to give it.</p>
+</div>
+
+<div class="content">
+
+  <h2>Our Verification Pipeline</h2>
+  <p>Every incident on SafeStateNG passes through a multi-step process before it appears in the feed. No automated report is published without a confidence rating attached.</p>
+
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Ingestion</h3>
+        <p>Reports enter our system from three channels: user submissions via the app, automated monitoring of verified Nigerian news outlets, and direct feeds from partner security agencies. Each report is timestamped, geotagged, and assigned a source category on entry.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Source Cross-Referencing</h3>
+        <p>We check every incoming report against existing data. If the same incident is reported by multiple independent sources — a news outlet, a user report, and a police statement — the confidence score rises. A single unverified user report starts at Low confidence and cannot exceed Medium without corroboration.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Editorial Review</h3>
+        <p>High-severity incidents — kidnappings, terrorism, mass casualties — are reviewed by a human editor before the confidence level is raised above Medium. We do not fully automate life-safety information.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Status Tracking</h3>
+        <p>Incidents are not static. Once published, each report is tracked as Ongoing, Developing, or Resolved. We update status as new information becomes available. Resolved incidents remain in the database for historical reference but are excluded from active risk calculations.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h3>Correction & Retraction</h3>
+        <p>If a report is found to be false, exaggerated, or mislocated, it is corrected or removed with a public note. We do not silently delete errors. Users who submitted the report are notified where possible.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>Confidence Ratings Explained</h2>
+  <p>Every incident carries one of three confidence ratings, visible on each card in the app.</p>
+
+  <div class="conf-grid">
+    <div class="conf-card" style="border-color:rgba(239,68,68,0.3)">
+      <div class="conf-label" style="color:var(--red)">● Low</div>
+      <p>Single unverified user submission. No corroborating sources found yet. Treat as a heads-up, not confirmed fact. May be updated or removed.</p>
+    </div>
+    <div class="conf-card" style="border-color:rgba(245,158,11,0.3)">
+      <div class="conf-label" style="color:var(--amber)">● Medium</div>
+      <p>Reported by at least one credible news source, or a user report corroborated by a second independent submission. Likely accurate but details may evolve.</p>
+    </div>
+    <div class="conf-card" style="border-color:rgba(16,185,129,0.3)">
+      <div class="conf-label" style="color:var(--green)">● High</div>
+      <p>Confirmed by multiple independent sources, including at least one established Nigerian news outlet or official security statement. Highest level of confidence.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>Our Verified Sources</h2>
+  <p>We pull from the following Nigerian and international sources. We do not include social media accounts, anonymous Telegram channels, or unverified blogs.</p>
+
+  <div class="source-grid">
+    <div class="source-item"><div class="s-abbr" style="background:#dc2626">P</div><span class="s-name">Punch Nigeria</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#16a34a">V</div><span class="s-name">Vanguard</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#2563eb">C</div><span class="s-name">Channels TV</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#0891b2">PT</div><span class="s-name">Premium Times</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#7c3aed">N</div><span class="s-name">The Nation</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#b45309">DT</div><span class="s-name">Daily Trust</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#9333ea">SR</div><span class="s-name">Sahara Reporters</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#0f766e">TD</div><span class="s-name">ThisDay</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#1e40af">NP</div><span class="s-name">Nigeria Police Force</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#166534">NE</div><span class="s-name">NEMA</span></div>
+    <div class="source-item"><div class="s-abbr" style="background:#7f1d1d">AR</div><span class="s-name">DHQ Press Releases</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>What We Do Not Do</h2>
+  <ul>
+    <li>We do not publish reports from anonymous social media accounts as standalone verified incidents</li>
+    <li>We do not speculate on motive, ethnicity, religion, or political affiliation in incident descriptions</li>
+    <li>We do not use inflammatory or sensationalist language in incident summaries</li>
+    <li>We do not suppress reports based on commercial or political considerations</li>
+    <li>We do not allow advertisers to influence how incidents are labelled or ranked</li>
+    <li>We do not retroactively delete corrected reports — we leave a public correction note</li>
+  </ul>
+
+  <div class="warning-box">
+    <h3>⚠ Limitations You Should Know</h3>
+    <p>Despite our best efforts, Nigeria is a large and complex country. Not every incident will be reported to us, and not every report can be fully verified. We operate with the best available information, updated continuously. Always use this data alongside other sources — including local knowledge and official communications — when making safety decisions. In an emergency, call 112.</p>
+  </div>
+
+  <p>Questions about our verification process? <a href="contact.html" style="color:var(--blue2);text-decoration:underline">Contact our editorial team.</a></p>
+
+</div>
+
+<footer>
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <div class="footer-links">
+    <a href="about.html">About</a><a href="how-we-verify.html">How We Verify</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disclaimer — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+  .nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+  .nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+  .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:8px;padding:7px 14px;transition:all .2s}
+  .nav-back:hover{color:var(--text);border-color:var(--blue2)}
+  .page-hero{padding:140px 5% 60px;max-width:900px;margin:0 auto}
+  .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+  .page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--red)}
+  .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:16px}
+  .page-hero .lead{font-size:17px;color:var(--sub);max-width:600px;line-height:1.7}
+  .effective{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:16px}
+  .content{max-width:800px;margin:0 auto;padding:0 5% 100px}
+  /* Numbered disclaimer cards */
+  .disc-list{display:flex;flex-direction:column;gap:12px;margin:36px 0}
+  .disc-item{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:border-color .2s}
+  .disc-item:hover{border-color:rgba(239,68,68,0.3)}
+  .disc-num{width:34px;height:34px;border-radius:50%;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.28);color:var(--red);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .disc-item h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--text);margin-bottom:6px}
+  .disc-item p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
+  /* Emergency box */
+  .emerg{background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(239,68,68,0.04));border:1px solid rgba(239,68,68,0.35);border-radius:16px;padding:28px 32px;margin:40px 0}
+  .emerg h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .emerg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:16px}
+  .emerg-contact{background:rgba(0,0,0,0.3);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+  .emerg-label{color:rgba(241,245,249,0.45);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .emerg-num{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--text)}
+  .emerg-num a{color:inherit;text-decoration:none}
+  .emerg-num a:hover{color:var(--red)}
+  .content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;color:var(--text);margin:52px 0 14px}
+  .content p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:14px}
+  .content strong{color:var(--text);font-weight:600}
+  footer{border-top:1px solid var(--border);padding:40px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer p{color:var(--muted);font-size:12px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <a class="nav-back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Important Notice</div>
+  <h1>Disclaimer</h1>
+  <p class="lead">Read this before using SafeStateNG. This document sets out critical limitations on the nature and reliability of information presented on this platform.</p>
+  <div class="effective">Last updated: 1 January 2026</div>
+</div>
+
+<div class="content">
+
+  <!-- Emergency box first — most important -->
+  <div class="emerg">
+    <h2>🚨 In an Emergency, Do Not Use This App</h2>
+    <p style="color:rgba(241,245,249,0.7);font-size:15px;line-height:1.7;margin-bottom:4px">If you or someone else is in immediate danger, call emergency services directly. SafeStateNG is an awareness tool — it cannot dispatch help, contact police on your behalf, or guarantee response times.</p>
+    <div class="emerg-grid">
+      <div class="emerg-contact">
+        <span class="emerg-label">Police / Emergency</span>
+        <span class="emerg-num"><a href="tel:112">112</a></span>
+      </div>
+      <div class="emerg-contact">
+        <span class="emerg-label">Ambulance</span>
+        <span class="emerg-num"><a href="tel:112">112</a></span>
+      </div>
+      <div class="emerg-contact">
+        <span class="emerg-label">NEMA</span>
+        <span class="emerg-num" style="font-size:15px"><a href="tel:08032565291">0803 256 5291</a></span>
+      </div>
+      <div class="emerg-contact">
+        <span class="emerg-label">DSS Hotline</span>
+        <span class="emerg-num"><a href="tel:08100100001">0810 010 0001</a></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Important Disclaimers</h2>
+  <p>By using SafeStateNG you acknowledge and accept each of the following:</p>
+
+  <div class="disc-list">
+
+    <div class="disc-item">
+      <div class="disc-num">1</div>
+      <div>
+        <h3>Not a Substitute for Emergency Services</h3>
+        <p>SafeStateNG is a civilian security awareness platform and is not affiliated with, endorsed by, or a substitute for the Nigerian Police Force, the Nigerian Army, NEMA, the Department of State Services, or any other government security or emergency agency. Do not use this platform as your primary means of reporting crimes or requesting emergency assistance.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">2</div>
+      <div>
+        <h3>Information May Be Unverified or Incomplete</h3>
+        <p>Much of the data on SafeStateNG comes from community submissions and aggregated media reports. Despite our verification process, some reports may be inaccurate, exaggerated, out of date, or based on incomplete information. A "High Confidence" rating means the report is corroborated — it does not mean it is definitively true.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">3</div>
+      <div>
+        <h3>Do Not Rely Solely on This Platform for Safety Decisions</h3>
+        <p>Information on SafeStateNG should be used as one data point among several when making decisions about travel, movement, or personal security. Always cross-reference with local knowledge, official communications, and trusted contacts before making high-stakes decisions.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">4</div>
+      <div>
+        <h3>Absence of an Incident Does Not Mean an Area Is Safe</h3>
+        <p>If no incidents are reported for a particular state or LGA, this does not guarantee that area is safe. It may mean incidents have not been reported to us, or have not yet been verified. "No reports" is not the same as "no incidents".</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">5</div>
+      <div>
+        <h3>Route Safety Assessments Are Indicative Only</h3>
+        <p>The Route Safety Checker provides risk ratings based on available incident data. Conditions on any road can change rapidly. A "Safe" or "Moderate" route verdict is based on data at the time of your query and may not reflect conditions at the time of your travel. Always check current news and local contacts before a journey.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">6</div>
+      <div>
+        <h3>No Liability for Decisions Made Based on Platform Data</h3>
+        <p>SafeStateNG, its founders, operators, and contributors accept no liability for harm, loss, injury, or death resulting from reliance on information presented on this platform. The platform is provided as a public interest service without warranty of accuracy, completeness, or fitness for any particular purpose.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">7</div>
+      <div>
+        <h3>Users Must Be 18 or Older</h3>
+        <p>This platform contains descriptions of violent incidents, missing persons cases, and other sensitive security information. It is intended for users aged 18 and above. Parents and guardians are responsible for ensuring minors do not access this platform unsupervised.</p>
+      </div>
+    </div>
+
+    <div class="disc-item">
+      <div class="disc-num">8</div>
+      <div>
+        <h3>Responsible Use Only</h3>
+        <p>This platform must not be used to facilitate, plan, coordinate, or incite any criminal activity. Information about security incidents, checkpoints, or patrol patterns must not be used to evade lawful authority or enable harm. Misuse of platform data may constitute a criminal offence under Nigerian law.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>A Note on Sensitive Content</h2>
+  <p>SafeStateNG carries descriptions of kidnappings, armed attacks, casualties, and missing persons. This content may be distressing. We present it as objectively as possible — without sensationalism — because an informed public is a safer public. If you find this content distressing, please take care of your mental health and seek support where needed.</p>
+
+  <p style="margin-top:28px">Questions about this disclaimer? <a href="contact.html" style="color:var(--blue2)">Contact us.</a></p>
+
+</div>
+
+<footer>
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬 · Not affiliated with any government agency</p>
+  <div class="footer-links">
+    <a href="about.html">About</a><a href="how-we-verify.html">How We Verify</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

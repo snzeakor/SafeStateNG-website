@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Use — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+  .nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+  .nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+  .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:8px;padding:7px 14px;transition:all .2s}
+  .nav-back:hover{color:var(--text);border-color:var(--blue2)}
+  .page-hero{padding:140px 5% 60px;max-width:900px;margin:0 auto}
+  .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+  .page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
+  .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:16px}
+  .page-hero .lead{font-size:17px;color:var(--sub);max-width:600px;line-height:1.7}
+  .effective{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:16px}
+  .content{max-width:800px;margin:0 auto;padding:0 5% 100px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:48px}
+  .toc h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:var(--text);margin-bottom:14px}
+  .toc ol{padding-left:20px;display:flex;flex-direction:column;gap:7px}
+  .toc ol li a{color:var(--blue2);text-decoration:none;font-size:14px;transition:color .2s}
+  .toc ol li a:hover{color:var(--text)}
+  .content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;color:var(--text);margin:52px 0 14px;scroll-margin-top:90px}
+  .content p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:14px}
+  .content ul,.content ol{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:16px;padding-left:0;list-style:none}
+  .content ul li,.content ol li{padding:6px 0 6px 22px;position:relative;border-bottom:1px solid var(--border)}
+  .content ul li:last-child,.content ol li:last-child{border-bottom:none}
+  .content ul li::before{content:'→';position:absolute;left:0;color:var(--blue2);font-weight:700}
+  .content ol{counter-reset:olist}
+  .content ol li{counter-increment:olist}
+  .content ol li::before{content:counter(olist)'.';position:absolute;left:0;color:var(--muted);font-weight:600;font-size:12px;top:9px}
+  .content strong{color:var(--text);font-weight:600}
+  .highlight{background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0;font-size:14px;color:var(--sub);line-height:1.7}
+  .red-box{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25);border-radius:12px;padding:20px 24px;margin:24px 0}
+  .red-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--red);margin-bottom:8px}
+  .red-box p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
+  footer{border-top:1px solid var(--border);padding:40px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer p{color:var(--muted);font-size:12px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <a class="nav-back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Legal</div>
+  <h1>Terms of Use</h1>
+  <p class="lead">These terms govern your use of SafeStateNG. Please read them before using the platform. By accessing or using SafeStateNG, you agree to be bound by these terms.</p>
+  <div class="effective">Effective date: 1 January 2026</div>
+</div>
+
+<div class="content">
+
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#acceptance">Acceptance of Terms</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#platform">What the Platform Is</a></li>
+      <li><a href="#permitted">Permitted Use</a></li>
+      <li><a href="#prohibited">Prohibited Use</a></li>
+      <li><a href="#submissions">User-Submitted Content</a></li>
+      <li><a href="#accounts">Accounts & Subscriptions</a></li>
+      <li><a href="#ip">Intellectual Property</a></li>
+      <li><a href="#liability">Limitation of Liability</a></li>
+      <li><a href="#termination">Termination</a></li>
+      <li><a href="#governing">Governing Law</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <h2 id="acceptance">1. Acceptance of Terms</h2>
+  <p>By downloading, accessing, or using the SafeStateNG application or website ("Platform"), you confirm that you have read, understood, and agree to these Terms of Use and our <a href="privacy.html" style="color:var(--blue2)">Privacy Policy</a>. If you do not agree, you must not use the Platform.</p>
+  <p>We may update these Terms from time to time. Material changes will be notified via the app or email at least 14 days before taking effect. Continued use after that date constitutes acceptance.</p>
+
+  <h2 id="eligibility">2. Eligibility</h2>
+  <p>You must be at least 18 years old to use SafeStateNG. By using the Platform, you represent that you are 18 or over. The Platform is intended for use in Nigeria and by Nigerians in the diaspora monitoring conditions in Nigeria. We make no representation that the Platform is appropriate or available in any other jurisdiction.</p>
+
+  <h2 id="platform">3. What the Platform Is</h2>
+  <p>SafeStateNG is a community-powered security awareness platform. It aggregates and presents information about security incidents, missing persons, and related news across Nigeria.</p>
+
+  <div class="highlight">
+    <strong>SafeStateNG is an awareness tool, not an emergency service.</strong> It is not affiliated with the Nigerian Police Force, Nigerian Army, NEMA, or any government security agency. Information on the Platform may be incomplete, delayed, or unverified. In any emergency, call 112.
+  </div>
+
+  <h2 id="permitted">4. Permitted Use</h2>
+  <p>You may use SafeStateNG for the following purposes:</p>
+  <ul>
+    <li>Personal safety awareness and travel planning within Nigeria</li>
+    <li>Monitoring security conditions for yourself, your family, or your employees</li>
+    <li>Reporting security incidents or missing persons in good faith</li>
+    <li>Sharing alerts via WhatsApp for community safety purposes</li>
+    <li>Accessing the platform on behalf of an organisation under an Enterprise plan</li>
+  </ul>
+
+  <h2 id="prohibited">5. Prohibited Use</h2>
+  <p>You must not use SafeStateNG to:</p>
+  <ul>
+    <li>Submit false, fabricated, or knowingly misleading incident reports</li>
+    <li>Impersonate law enforcement, security agencies, or other users</li>
+    <li>Harass, threaten, or target any individual or group through the platform</li>
+    <li>Facilitate, plan, or coordinate criminal activity of any kind</li>
+    <li>Scrape, copy, or republish platform data without written permission</li>
+    <li>Attempt to reverse-engineer, hack, or disrupt the platform or its infrastructure</li>
+    <li>Use the platform to incite ethnic, religious, or communal violence</li>
+    <li>Create automated accounts or bots to submit reports or interact with the platform</li>
+    <li>Use the platform for commercial purposes outside of an Enterprise agreement</li>
+  </ul>
+
+  <div class="red-box">
+    <h3>Serious Violations</h3>
+    <p>Submitting false security reports, using the platform to facilitate criminal activity, or inciting violence are serious violations that may result in immediate account termination and referral to law enforcement authorities in Nigeria.</p>
+  </div>
+
+  <h2 id="submissions">6. User-Submitted Content</h2>
+  <p>When you submit an incident report, missing person notice, or any other content to SafeStateNG:</p>
+  <ul>
+    <li>You confirm the information is accurate to the best of your knowledge</li>
+    <li>You grant SafeStateNG a non-exclusive, royalty-free licence to display, share, and use the content on the Platform</li>
+    <li>You retain ownership of any original content you create</li>
+    <li>We reserve the right to edit, moderate, or remove submissions that violate these Terms</li>
+    <li>You accept sole responsibility for the accuracy of what you submit</li>
+  </ul>
+  <p>SafeStateNG is not liable for the accuracy of user-submitted content. We apply confidence ratings to help users assess reliability, but we cannot guarantee all reports are accurate.</p>
+
+  <h2 id="accounts">7. Accounts & Subscriptions</h2>
+  <p>Free accounts may be created without registration. Pro accounts require a valid email address and payment via Paystack. You are responsible for maintaining the security of your account credentials. Subscriptions are billed monthly or annually as selected and can be cancelled at any time. Refunds are not provided for partial billing periods unless required by applicable Nigerian law.</p>
+  <p>Enterprise accounts are subject to a separate Enterprise Service Agreement in addition to these Terms.</p>
+
+  <h2 id="ip">8. Intellectual Property</h2>
+  <p>The SafeStateNG name, logo, platform design, proprietary algorithms (including the route risk engine), and original editorial content are the intellectual property of SafeStateNG and its founders. You may not reproduce, distribute, or create derivative works from these without express written permission.</p>
+  <p>News content aggregated from third-party sources remains the property of the respective publishers. SafeStateNG provides links and summaries only, not full reproduction.</p>
+
+  <h2 id="liability">9. Limitation of Liability</h2>
+  <p>To the fullest extent permitted by Nigerian law, SafeStateNG and its operators are not liable for:</p>
+  <ul>
+    <li>Any harm, loss, injury, or death arising from reliance on information presented on the Platform</li>
+    <li>Decisions made based on incident reports, route assessments, or any other Platform content</li>
+    <li>Service interruptions, data loss, or technical errors</li>
+    <li>Actions of third parties who submit, share, or act on Platform content</li>
+  </ul>
+  <p>The Platform is provided "as is" without warranty of any kind. Use it as one input among many when making safety decisions — not as a sole or definitive source.</p>
+
+  <h2 id="termination">10. Termination</h2>
+  <p>We reserve the right to suspend or terminate your access to SafeStateNG at any time, without notice, if you violate these Terms. You may delete your account at any time through the Settings menu or by contacting us. Upon termination, your personal data will be handled in accordance with our <a href="privacy.html" style="color:var(--blue2)">Privacy Policy</a>.</p>
+
+  <h2 id="governing">11. Governing Law</h2>
+  <p>These Terms are governed by the laws of the Federal Republic of Nigeria. Any dispute arising from these Terms shall be subject to the exclusive jurisdiction of the courts of Nigeria.</p>
+
+  <h2 id="contact">12. Contact</h2>
+  <p>For questions about these Terms, contact us at <a href="mailto:legal@safestateng.com" style="color:var(--blue2)">legal@safestateng.com</a> or visit our <a href="contact.html" style="color:var(--blue2)">Contact page</a>.</p>
+
+</div>
+
+<footer>
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <div class="footer-links">
+    <a href="about.html">About</a><a href="how-we-verify.html">How We Verify</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

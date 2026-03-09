@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;
+    --border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;
+    --amber:#f59e0b;--red:#ef4444;--green:#10b981;
+    --text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+  .nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+  .nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+  .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:8px;padding:7px 14px;transition:all .2s}
+  .nav-back:hover{color:var(--text);border-color:var(--blue2)}
+  .page-hero{padding:140px 5% 80px;max-width:900px;margin:0 auto;position:relative}
+  .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+  .page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
+  .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:20px}
+  .page-hero h1 em{font-style:normal;background:linear-gradient(90deg,#1a5cff,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .page-hero .lead{font-size:18px;color:var(--sub);max-width:600px;line-height:1.7}
+  .content{max-width:800px;margin:0 auto;padding:0 5% 100px}
+  .content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:48px 0 14px;letter-spacing:.01em}
+  .content h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--text);margin:32px 0 10px}
+  .content p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:16px}
+  .content ul{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:16px;padding-left:0;list-style:none}
+  .content ul li{padding:6px 0 6px 20px;position:relative;border-bottom:1px solid var(--border)}
+  .content ul li:last-child{border-bottom:none}
+  .content ul li::before{content:'→';position:absolute;left:0;color:var(--blue2);font-weight:700}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:48px 0}
+  .card-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
+  .info-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px}
+  .info-card .num{font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:600;color:var(--blue2);line-height:1;margin-bottom:6px}
+  .info-card .label{color:var(--muted);font-size:13px;font-weight:500}
+  .value-block{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 24px;margin:20px 0}
+  .value-block h3{color:var(--text);font-size:16px;font-weight:700;margin-bottom:6px}
+  .value-block p{color:var(--sub);font-size:14px;margin:0}
+  footer{border-top:1px solid var(--border);padding:40px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer p{color:var(--muted);font-size:12px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+  @media(max-width:600px){.page-hero{padding:120px 5% 60px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <a class="nav-back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Our Story</div>
+  <h1>About<br><em>SafeStateNG</em></h1>
+  <p class="lead">A platform built out of necessity — because Nigerians deserved better than scattered WhatsApp rumours and 48-hour-old news reports when their safety was at stake.</p>
+</div>
+
+<div class="content">
+
+  <h2>The Problem We're Solving</h2>
+  <p>Nigeria is a country of 220 million people spread across 36 states and over 770 local government areas. Every day, incidents of kidnapping, armed robbery, banditry, and communal conflict occur across the country — and the vast majority of people only hear about them hours or days later, if at all.</p>
+  <p>The information that does circulate often comes through WhatsApp forwards of unverified screenshots, news articles that are already stale by publication time, and word-of-mouth that changes with every retelling. For families planning travel, businesses moving goods, NGOs managing field staff, or anyone simply trying to make informed decisions about their daily movement — this is not good enough.</p>
+  <p>SafeStateNG was built to change that.</p>
+
+  <div class="divider"></div>
+
+  <h2>What We Do</h2>
+  <p>SafeStateNG is Nigeria's first real-time security intelligence platform. We aggregate, verify, and present security incident data from across all 36 states and the FCT in a format that is actionable, shareable, and easy to understand.</p>
+
+  <div class="card-row">
+    <div class="info-card"><div class="num">37</div><div class="label">States + FCT covered</div></div>
+    <div class="info-card"><div class="num">11+</div><div class="label">Verified news sources</div></div>
+    <div class="info-card"><div class="num">7</div><div class="label">Incident categories tracked</div></div>
+    <div class="info-card"><div class="num">24/7</div><div class="label">Continuous monitoring</div></div>
+  </div>
+
+  <p>Our platform gives individuals real-time alerts when something happens near their home state or LGA. It gives travellers a state-by-state risk breakdown before they get on the road. It gives organisations a structured intelligence feed to keep their people safe.</p>
+
+  <div class="divider"></div>
+
+  <h2>Our Values</h2>
+
+  <div class="value-block">
+    <h3>Accuracy Over Speed</h3>
+    <p>We would rather flag an incident as unverified than publish misleading information. Every report on SafeStateNG carries a confidence rating and a verified/unverified label. We never sensationalise.</p>
+  </div>
+
+  <div class="value-block" style="border-left-color:var(--amber)">
+    <h3>Community-Powered</h3>
+    <p>Our data comes from a combination of user reports, verified news sources, and security agency feeds. We rely on Nigerians helping Nigerians — and we take that responsibility seriously.</p>
+  </div>
+
+  <div class="value-block" style="border-left-color:var(--green)">
+    <h3>No Ads. No Data Selling.</h3>
+    <p>SafeStateNG is funded by Pro subscriptions and Enterprise contracts — not advertisers. We will never sell your location data, usage patterns, or personal information to third parties.</p>
+  </div>
+
+  <div class="value-block" style="border-left-color:var(--red)">
+    <h3>Not a Replacement for Emergency Services</h3>
+    <p>We are an awareness and planning tool. If you or someone you know is in immediate danger, call the Police on 112. SafeStateNG complements emergency services — it does not replace them.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>Who We Serve</h2>
+  <ul>
+    <li>Individuals and families who want to stay informed about their local security environment</li>
+    <li>Travellers planning interstate or intercity journeys</li>
+    <li>Diaspora Nigerians who want to monitor conditions for family back home</li>
+    <li>NGOs and INGOs with field staff operating across multiple states</li>
+    <li>Corporations, logistics companies, and oil and gas operators moving assets across Nigeria</li>
+    <li>Embassies and consulates with duty-of-care obligations for diplomatic staff</li>
+    <li>Media organisations and journalists covering security in Nigeria</li>
+    <li>Insurance and financial services companies requiring risk data</li>
+  </ul>
+
+  <div class="divider"></div>
+
+  <h2>Our Commitment to Nigeria</h2>
+  <p>SafeStateNG is built in Nigeria, for Nigeria. We are not an external product parachuted in — we are part of the same communities we serve. We understand the nuance of security conditions in Borno versus Lagos versus the Niger Delta. We understand why WhatsApp is the primary information channel for most Nigerians, which is why every alert on our platform is one tap away from being shared.</p>
+  <p>Our long-term vision is a Nigeria where citizens, organisations, and institutions all share a common operating picture — where information flows fast enough to actually prevent harm, not just record it.</p>
+
+  <div style="background:rgba(26,92,255,0.08);border:1px solid rgba(26,92,255,0.2);border-radius:14px;padding:28px;margin-top:40px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:var(--text);margin-bottom:10px">Get in Touch</div>
+    <p style="margin:0 0 16px">We welcome partnerships, data contributions, media enquiries, and feedback from across Nigeria and the diaspora.</p>
+    <a href="contact.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;padding:11px 22px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 4px 24px rgba(26,92,255,0.3)">Contact Us →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬 · Not affiliated with any government agency</p>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="how-we-verify.html">How We Verify</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

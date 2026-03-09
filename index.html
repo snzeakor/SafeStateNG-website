@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeStateNG — Nigeria Security Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #020810;
+    --bg2:      #050e1e;
+    --surface:  #0a1628;
+    --panel:    #0d1e35;
+    --border:   #122040;
+    --border2:  #1a3060;
+    --blue:     #1a5cff;
+    --blue2:    #3b82f6;
+    --glow:     #1a5cff;
+    --amber:    #f59e0b;
+    --red:      #ef4444;
+    --green:    #10b981;
+    --text:     #f0f6ff;
+    --sub:      #94b4d4;
+    --muted:    #4a6d94;
+    --faint:    #1e3a5f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── GRID PATTERN ── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(26,92,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,92,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(2,8,16,0.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(26,92,255,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #1a5cff, #0a38b0);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(26,92,255,0.4);
+  }
+
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: -4px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--sub);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--sub);
+    border: 1px solid var(--border2);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--blue2); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #1a5cff, #0a38b0);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(26,92,255,0.35);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 32px rgba(26,92,255,0.55); transform: translateY(-1px); }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #000;
+    box-shadow: 0 4px 24px rgba(245,158,11,0.3);
+  }
+  .btn-amber:hover { box-shadow: 0 6px 32px rgba(245,158,11,0.5); transform: translateY(-1px); }
+
+  .btn-lg { padding: 15px 32px; font-size: 16px; border-radius: 10px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 5% 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,92,255,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,92,255,0.1);
+    border: 1px solid rgba(26,92,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-tag-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  .hero-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-h1 span {
+    display: block;
+    background: linear-gradient(90deg, #1a5cff, #60a5fa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    color: var(--sub);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.65;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+    margin-bottom: 64px;
+  }
+
+  /* ── LIVE STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease 0.5s both;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 18px 24px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-num.red  { color: var(--red); }
+  .stat-num.amber { color: var(--amber); }
+  .stat-num.green { color: var(--green); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 5%;
+    position: relative;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue2);
+    margin-bottom: 16px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  h2 em {
+    font-style: normal;
+    color: var(--blue2);
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--sub);
+    max-width: 560px;
+    line-height: 1.65;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 56px;
+  }
+
+  .feature-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent, var(--blue)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+
+  .feature-card p {
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .feature-badge {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.25);
+    color: var(--amber);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .how-grid::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  }
+
+  .how-step {
+    padding: 20px 32px;
+    text-align: center;
+  }
+
+  .how-number {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--blue2);
+    margin: 0 auto 24px;
+  }
+
+  .how-step h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .how-step p {
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ── APP MOCKUP ── */
+  .mockup-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .mockup-frame {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow:
+      0 0 0 1px rgba(26,92,255,0.05),
+      0 32px 80px rgba(0,0,0,0.6),
+      0 0 80px rgba(26,92,255,0.08);
+    position: relative;
+  }
+
+  .mockup-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .mockup-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .mockup-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .mockup-incident {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .mockup-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .mockup-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+    align-items: start;
+  }
+
+  .price-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .price-card:hover { transform: translateY(-6px); }
+
+  .price-card.featured {
+    border-color: rgba(26,92,255,0.5);
+    background: linear-gradient(160deg, #0d1e35, #0a1628);
+    box-shadow: 0 0 60px rgba(26,92,255,0.12);
+  }
+
+  .price-card.enterprise {
+    border-color: rgba(245,158,11,0.4);
+    background: linear-gradient(160deg, #1a120a, #0d0d0a);
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .enterprise-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: var(--amber);
+    color: #000;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .price-tier {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .price-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 46px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .price-amount sup {
+    font-size: 22px;
+    vertical-align: super;
+    font-weight: 400;
+    color: var(--sub);
+  }
+
+  .price-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 28px;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--sub);
+  }
+
+  .price-features li span.check {
+    color: var(--green);
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .price-features li span.check-amber {
+    color: var(--amber);
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SOURCES ── */
+  .sources-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 5%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sources-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .sources-scroll {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    animation: scroll 20s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .source-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .source-abbr {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .source-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sub);
+  }
+
+  /* ── B2B ── */
+  .b2b-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .b2b-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+
+  .b2b-card:hover {
+    border-color: rgba(245,158,11,0.35);
+    box-shadow: 0 0 40px rgba(245,158,11,0.06);
+  }
+
+  .b2b-icon { font-size: 36px; margin-bottom: 14px; }
+
+  .b2b-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .b2b-card p {
+    color: var(--sub);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 56px;
+  }
+
+  .testimonial {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .testimonial-quote {
+    font-size: 15px;
+    color: var(--sub);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .author-role {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 120px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,92,255,0.1) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(44px, 6vw, 72px);
+    margin-bottom: 18px;
+  }
+
+  .cta-section p {
+    font-size: 18px;
+    color: var(--sub);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 14px;
+    max-width: 220px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col ul li a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer-disclaimer {
+    color: var(--faint);
+    font-size: 11px;
+    max-width: 600px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 0 5%;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav .nav-links { display: none; }
+    .mockup-section { grid-template-columns: 1fr; }
+    .pricing-grid   { grid-template-columns: 1fr; }
+    footer          { grid-template-columns: 1fr 1fr; }
+    .how-grid       { grid-template-columns: 1fr; }
+    .how-grid::before { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    footer          { grid-template-columns: 1fr; }
+    .stats-bar      { flex-direction: column; }
+    .stat-item      { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">🛡️</div>
+    <div>
+      <span class="nav-logo-text">SafeStateNG</span>
+      <span class="nav-logo-sub">Security Intelligence</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#enterprise">Enterprise</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#news">Data Sources</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="#" class="btn btn-ghost">Log in</a>
+    <a href="#" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-tag">
+    <div class="hero-tag-dot"></div>
+    Live across all 36 states + FCT
+  </div>
+
+  <h1 class="hero-h1">
+    Know What's<br>
+    <span>Happening.</span>
+    <br>Before It Finds You.
+  </h1>
+
+  <p class="hero-sub">
+    Nigeria's first real-time security intelligence platform. Track incidents, plan safe routes, and protect what matters — for individuals, families, and enterprises.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#" class="btn btn-primary btn-lg">Download Free App →</a>
+    <a href="#enterprise" class="btn btn-ghost btn-lg">Enterprise API</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num red" id="c1">2,841</div>
+      <div class="stat-label">Incidents Tracked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num amber" id="c2">36</div>
+      <div class="stat-label">States Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num green" id="c3">98.4%</div>
+      <div class="stat-label">Uptime SLA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOURCES STRIP ── -->
+<div class="sources-strip" id="news">
+  <p class="sources-label">Intelligence sourced from Nigeria's leading media & security agencies</p>
+  <div style="overflow:hidden">
+    <div class="sources-scroll" id="sourceScroll">
+      <!-- duplicated for seamless scroll -->
+      <div class="source-pill"><div class="source-abbr" style="background:#dc2626">P</div><span class="source-name">Punch</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#16a34a">V</div><span class="source-name">Vanguard</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#2563eb">C</div><span class="source-name">Channels TV</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#0891b2">PT</div><span class="source-name">Premium Times</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#7c3aed">N</div><span class="source-name">The Nation</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#b45309">DT</div><span class="source-name">Daily Trust</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#9333ea">SR</div><span class="source-name">Sahara Reporters</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#0f766e">TD</div><span class="source-name">ThisDay</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#1e40af">NP</div><span class="source-name">Nigeria Police</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#166534">NE</div><span class="source-name">NEMA</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#7f1d1d">AR</div><span class="source-name">Army Records</span></div>
+      <!-- duplicate -->
+      <div class="source-pill"><div class="source-abbr" style="background:#dc2626">P</div><span class="source-name">Punch</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#16a34a">V</div><span class="source-name">Vanguard</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#2563eb">C</div><span class="source-name">Channels TV</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#0891b2">PT</div><span class="source-name">Premium Times</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#7c3aed">N</div><span class="source-name">The Nation</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#b45309">DT</div><span class="source-name">Daily Trust</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#9333ea">SR</div><span class="source-name">Sahara Reporters</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#0f766e">TD</div><span class="source-name">ThisDay</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#1e40af">NP</div><span class="source-name">Nigeria Police</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#166534">NE</div><span class="source-name">NEMA</span></div>
+      <div class="source-pill"><div class="source-abbr" style="background:#7f1d1d">AR</div><span class="source-name">Army Records</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features" style="padding-top:120px">
+  <div class="reveal">
+    <div class="section-tag">Core Platform</div>
+    <h2>Everything You Need to<br><em>Stay Safe in Nigeria</em></h2>
+    <p class="section-sub">From real-time alerts to route planning — SafeStateNG gives you the intelligence layer Nigeria has always needed.</p>
+  </div>
+
+  <div class="features-grid">
+
+    <div class="feature-card reveal" style="--accent:#ef4444">
+      <div class="feature-icon" style="background:rgba(239,68,68,0.1)">🗺️</div>
+      <h3>Live Incident Map</h3>
+      <p>Every kidnapping, robbery, banditry attack, and checkpoint reported in real time. Colour-coded by state risk — green, amber, red — updated as events unfold.</p>
+    </div>
+
+    <div class="feature-card reveal" style="--accent:#3b82f6">
+      <div class="feature-icon" style="background:rgba(59,130,246,0.1)">🛣️</div>
+      <h3>Route Safety Checker</h3>
+      <p>Enter origin and destination — down to city level. Get a state-by-state risk breakdown before you travel. Share your route report directly to WhatsApp.</p>
+      <span class="feature-badge">Pro</span>
+    </div>
+
+    <div class="feature-card reveal" style="--accent:#f59e0b">
+      <div class="feature-icon" style="background:rgba(245,158,11,0.1)">🔔</div>
+      <h3>Proximity Alerts</h3>
+      <p>Set your home state and LGA. The moment a new incident is reported nearby, you're notified — before it reaches the news. The early warning system Nigeria deserves.</p>
+      <span class="feature-badge">Pro</span>
+    </div>
+
+    <div class="feature-card reveal" style="--accent:#10b981">
+      <div class="feature-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+      <h3>Incident Resolution Tracking</h3>
+      <p>Incidents aren't static. Each report carries a live status — Ongoing, Developing, or Resolved — so you always know what's still active, not just what happened.</p>
+    </div>
+
+    <div class="feature-card reveal" style="--accent:#8b5cf6">
+      <div class="feature-icon" style="background:rgba(139,92,246,0.1)">👤</div>
+      <h3>Missing Persons Registry</h3>
+      <p>Report and track missing persons with photo uploads, descriptions, and one-tap WhatsApp sharing. Every share extends the search radius.</p>
+    </div>
+
+    <div class="feature-card reveal" style="--accent:#06b6d4">
+      <div class="feature-icon" style="background:rgba(6,182,212,0.1)">📰</div>
+      <h3>Nigerian Headlines Feed</h3>
+      <p>Aggregated security, crime, and political news from Punch, Vanguard, Channels TV, Premium Times, and more — filtered, searchable, and always current.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section style="background:var(--bg2)">
+  <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto 60px;">
+    <div class="section-tag" style="justify-content:center">How It Works</div>
+    <h2>Intelligence in<br><em>Three Steps</em></h2>
+  </div>
+
+  <div class="how-grid reveal">
+    <div class="how-step">
+      <div class="how-number">01</div>
+      <h3>Set Your Location</h3>
+      <p>Tell us your home state and LGA. We immediately surface the latest incidents in your area and benchmark the current risk level.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-number">02</div>
+      <h3>Get Live Alerts</h3>
+      <p>New incidents near you trigger instant notifications. The bell icon shows unread alerts, with nearby events highlighted in red.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-number">03</div>
+      <h3>Travel Confidently</h3>
+      <p>Before any journey, run a route check. Get a state-by-state breakdown, share it with loved ones, and drive knowing what lies ahead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── APP MOCKUP ── -->
+<section>
+  <div class="mockup-section reveal">
+    <div>
+      <div class="section-tag">The App</div>
+      <h2>Built for<br><em>Real Nigeria.</em></h2>
+      <p style="color:var(--sub); font-size:16px; line-height:1.7; margin-bottom:28px; max-width:420px">
+        Dark and light mode. Works in low-connectivity environments. WhatsApp-native sharing for maximum reach in a country where WhatsApp is the primary information channel.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:14px; max-width:380px">
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:12px">
+          <span style="font-size:22px; flex-shrink:0">📱</span>
+          <div>
+            <div style="color:var(--text); font-weight:600; font-size:14px; margin-bottom:3px">Mobile-First Design</div>
+            <div style="color:var(--sub); font-size:13px">Optimised for Android and iOS. Works on 3G networks. Offline mode for last-known data.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:12px">
+          <span style="font-size:22px; flex-shrink:0">💬</span>
+          <div>
+            <div style="color:var(--text); font-weight:600; font-size:14px; margin-bottom:3px">WhatsApp-Native Sharing</div>
+            <div style="color:var(--sub); font-size:13px">Every alert, route report, and missing person notice is one tap away from your WhatsApp contacts.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:12px">
+          <span style="font-size:22px; flex-shrink:0">🌙</span>
+          <div>
+            <div style="color:var(--text); font-weight:600; font-size:14px; margin-bottom:3px">Dark & Light Mode</div>
+            <div style="color:var(--sub); font-size:13px">Full dark navy for night use. Clean light mode for daylight. Switch instantly from the topbar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Preview -->
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="mockup-dot" style="background:#ef4444"></div>
+        <div class="mockup-dot" style="background:#f59e0b"></div>
+        <div class="mockup-dot" style="background:#10b981"></div>
+        <span class="mockup-title">SafeStateNG v4.0</span>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:5px; font-size:10px; color:var(--green); font-family:'IBM Plex Mono',monospace">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite"></div>
+          LIVE
+        </div>
+      </div>
+
+      <!-- Stat row -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px">
+        <div style="background:var(--bg); border-radius:10px; padding:10px; text-align:center; border:1px solid var(--border)">
+          <div style="font-family:'IBM Plex Mono',monospace; color:#ef4444; font-weight:600; font-size:22px">6</div>
+          <div style="font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px">Ongoing</div>
+        </div>
+        <div style="background:var(--bg); border-radius:10px; padding:10px; text-align:center; border:1px solid var(--border)">
+          <div style="font-family:'IBM Plex Mono',monospace; color:#f59e0b; font-weight:600; font-size:22px">4</div>
+          <div style="font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px">Moderate</div>
+        </div>
+        <div style="background:var(--bg); border-radius:10px; padding:10px; text-align:center; border:1px solid var(--border)">
+          <div style="font-family:'IBM Plex Mono',monospace; color:#10b981; font-weight:600; font-size:22px">27</div>
+          <div style="font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:2px">Safe</div>
+        </div>
+      </div>
+
+      <!-- Incidents -->
+      <div class="mockup-incident">
+        <div class="mockup-icon" style="background:rgba(239,68,68,0.1)">🔴</div>
+        <div style="flex:1">
+          <div style="display:flex; gap:7px; align-items:center; margin-bottom:5px; flex-wrap:wrap">
+            <span style="color:var(--text); font-weight:700; font-size:13px">Kidnapping</span>
+            <span class="mockup-badge" style="background:rgba(239,68,68,0.15); color:#ef4444">Kaduna</span>
+            <span class="mockup-badge" style="background:rgba(239,68,68,0.15); color:#ef4444; display:flex; align-items:center; gap:3px"><span style="width:5px;height:5px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 2s infinite"></span> Ongoing</span>
+          </div>
+          <div style="color:var(--muted); font-size:12px">Kaduna-Birnin Gwari Road · 4h ago</div>
+        </div>
+      </div>
+
+      <div class="mockup-incident">
+        <div class="mockup-icon" style="background:rgba(245,158,11,0.1)">🟡</div>
+        <div style="flex:1">
+          <div style="display:flex; gap:7px; align-items:center; margin-bottom:5px; flex-wrap:wrap">
+            <span style="color:var(--text); font-weight:700; font-size:13px">Banditry</span>
+            <span class="mockup-badge" style="background:rgba(245,158,11,0.15); color:#f59e0b">Zamfara</span>
+            <span class="mockup-badge" style="background:rgba(245,158,11,0.12); color:#f59e0b">Developing</span>
+          </div>
+          <div style="color:var(--muted); font-size:12px">Gummi-Birnin Kebbi Road · 1d ago</div>
+        </div>
+      </div>
+
+      <div class="mockup-incident" style="border-color:rgba(16,185,129,0.2)">
+        <div class="mockup-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+        <div style="flex:1">
+          <div style="display:flex; gap:7px; align-items:center; margin-bottom:5px; flex-wrap:wrap">
+            <span style="color:var(--text); font-weight:700; font-size:13px">Fire Incident</span>
+            <span class="mockup-badge" style="background:rgba(16,185,129,0.15); color:#10b981">Lagos</span>
+            <span class="mockup-badge" style="background:rgba(16,185,129,0.12); color:#10b981">Resolved</span>
+          </div>
+          <div style="color:var(--muted); font-size:12px">Apapa Warehouse District · 2d ago</div>
+        </div>
+      </div>
+
+      <!-- Route preview -->
+      <div style="background:var(--bg); border:1px solid rgba(59,130,246,0.25); border-radius:12px; padding:13px; margin-top:4px">
+        <div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:8px; font-weight:600">Route Check · Lagos → Kaduna</div>
+        <div style="display:flex; align-items:center; gap:8px">
+          <div style="flex:1; height:5px; border-radius:3px; overflow:hidden; background:var(--border); position:relative">
+            <div style="position:absolute; left:0; width:20%; height:100%; background:#10b981"></div>
+            <div style="position:absolute; left:20%; width:30%; height:100%; background:#f59e0b"></div>
+            <div style="position:absolute; left:50%; width:30%; height:100%; background:#ef4444"></div>
+            <div style="position:absolute; left:80%; width:20%; height:100%; background:#10b981"></div>
+          </div>
+          <span style="color:#ef4444; font-size:10px; font-weight:700; white-space:nowrap">⚠ CAUTION</span>
+        </div>
+        <div style="font-size:10px; color:var(--muted); margin-top:5px">5 states · 1 high-risk zone detected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENTERPRISE ── -->
+<section id="enterprise" style="background:var(--bg2)">
+  <div class="reveal">
+    <div class="section-tag" style="color:var(--amber)">Enterprise</div>
+    <h2>Trusted by<br><em style="color:var(--amber)">Organisations</em> Across Nigeria</h2>
+    <p class="section-sub">
+      High-stakes organisations operating in Nigeria need security intelligence that is timely, structured, and actionable — not scattered across WhatsApp groups and news headlines. SafeStateNG Enterprise delivers that layer, purpose-built for teams with people and assets on the ground.
+    </p>
+  </div>
+
+  <div class="b2b-grid">
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">🏛️</div>
+      <h3>Embassies & Consulates</h3>
+      <p>Real-time risk briefings for diplomatic staff. Travel advisories, state-level threat scores, and weekly security digests for duty-of-care compliance.</p>
+    </div>
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">⛽</div>
+      <h3>Oil & Gas Companies</h3>
+      <p>Route safety for field operations in the Delta, Niger Basin, and northern corridors. API integration with your fleet management and HR systems.</p>
+    </div>
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">🌍</div>
+      <h3>NGOs & INGOs</h3>
+      <p>Field staff safety monitoring across all 36 states. Incident alerts for project regions. Exportable data for donor reports and risk assessments.</p>
+    </div>
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">🚛</div>
+      <h3>Logistics & Haulage</h3>
+      <p>Pre-dispatch route checks for drivers. Real-time alerts for active roadblocks and incidents along active delivery corridors. WhatsApp alerts for dispatch teams.</p>
+    </div>
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">🏦</div>
+      <h3>Insurance Companies</h3>
+      <p>License our risk scores for dynamic policy pricing. State-level incident rates and trend data delivered via API for actuarial and underwriting teams.</p>
+    </div>
+    <div class="b2b-card reveal">
+      <div class="b2b-icon">📡</div>
+      <h3>Media & Newsrooms</h3>
+      <p>Real-time verified incident feed for editorial teams. Data API for maps and infographics. Attribution-ready exports for breaking news coverage.</p>
+    </div>
+  </div>
+
+  <!-- Enterprise stats -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; margin-top:56px" class="reveal">
+    <div style="text-align:center; padding:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:600; color:var(--amber)">₦50k</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px">Starting Enterprise Price/mo</div>
+    </div>
+    <div style="text-align:center; padding:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:600; color:var(--blue2)">RESTful</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px">JSON API with webhooks</div>
+    </div>
+    <div style="text-align:center; padding:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:600; color:var(--green)">SLA</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px">99.9% uptime guarantee</div>
+    </div>
+    <div style="text-align:center; padding:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:42px; font-weight:600; color:var(--red)">24/7</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px">Dedicated account support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="reveal" style="text-align:center; max-width:520px; margin:0 auto 60px">
+    <div class="section-tag" style="justify-content:center">Pricing</div>
+    <h2>Simple, <em>Honest</em> Pricing</h2>
+    <p style="color:var(--sub); font-size:16px; line-height:1.65">No ads. No data selling. Ever. Your safety data stays yours.</p>
+  </div>
+
+  <div class="pricing-grid reveal">
+
+    <!-- Free -->
+    <div class="price-card">
+      <div class="price-tier">Free</div>
+      <div class="price-amount">₦0</div>
+      <div class="price-period">Always free</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Incident feed for all 36 states</li>
+        <li><span class="check">✓</span>State risk map</li>
+        <li><span class="check">✓</span>Missing persons registry</li>
+        <li><span class="check">✓</span>WhatsApp incident sharing</li>
+        <li><span class="check">✓</span>Nigerian news headlines</li>
+        <li><span style="color:var(--muted)">✕</span>Route Safety Checker</li>
+        <li><span style="color:var(--muted)">✕</span>Proximity push alerts</li>
+        <li><span style="color:var(--muted)">✕</span>Analytics & digests</li>
+      </ul>
+      <a href="#" class="btn" style="width:100%; justify-content:center; background:var(--surface); border:1px solid var(--border2); color:var(--sub)">Download Free</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="featured-tag">Most Popular</div>
+      <div class="price-tier" style="color:var(--blue2)">Pro</div>
+      <div class="price-amount"><sup>₦</sup>3,500</div>
+      <div class="price-period">per month · or ₦35,000/year</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Everything in Free</li>
+        <li><span class="check">✓</span><strong style="color:var(--text)">Route Safety Checker</strong> — city-level</li>
+        <li><span class="check">✓</span><strong style="color:var(--text)">Proximity push alerts</strong> for home LGA</li>
+        <li><span class="check">✓</span>Advanced analytics & trends</li>
+        <li><span class="check">✓</span>Pro WhatsApp share cards</li>
+        <li><span class="check">✓</span>Priority verified data feed</li>
+        <li><span class="check">✓</span>Weekly security digest</li>
+        <li><span class="check">✓</span>WhatsApp priority support</li>
+      </ul>
+      <a href="#" class="btn btn-primary" style="width:100%; justify-content:center;">Start Pro Trial →</a>
+      <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:10px">7-day free trial · Cancel anytime via Paystack</p>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="price-card enterprise">
+      <div class="enterprise-tag">Enterprise</div>
+      <div class="price-tier" style="color:var(--amber)">Business</div>
+      <div class="price-amount" style="color:var(--amber)">Custom</div>
+      <div class="price-period">per month · annual contract</div>
+      <ul class="price-features">
+        <li><span class="check-amber">✓</span>Everything in Pro</li>
+        <li><span class="check-amber">✓</span><strong style="color:var(--text)">RESTful API</strong> with webhook events</li>
+        <li><span class="check-amber">✓</span>Multi-seat team dashboard</li>
+        <li><span class="check-amber">✓</span>Custom alert regions & corridors</li>
+        <li><span class="check-amber">✓</span>CSV / PDF export for reports</li>
+        <li><span class="check-amber">✓</span>SLA with 99.9% uptime</li>
+        <li><span class="check-amber">✓</span>Dedicated account manager</li>
+        <li><span class="check-amber">✓</span>Custom onboarding & training</li>
+      </ul>
+      <a href="mailto:enterprise@safestateng.com" class="btn btn-amber" style="width:100%; justify-content:center;">Contact Sales →</a>
+      <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:10px">Starting ₦50,000/mo · Minimum 3-month contract</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section style="background:var(--bg2)">
+  <div class="reveal" style="text-align:center; max-width:520px; margin:0 auto 60px">
+    <div class="section-tag" style="justify-content:center">Trusted By</div>
+    <h2>What People<br><em>Are Saying</em></h2>
+  </div>
+
+  <div class="testimonials-grid reveal">
+
+    <div class="testimonial">
+      <p class="testimonial-quote">"Before SafeStateNG I relied on WhatsApp rumours. Now I check the route checker every single time before my drivers leave Kano. We've avoided two bad roads in the last month alone."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🚛</div>
+        <div>
+          <div class="author-name">Musa Aliyu</div>
+          <div class="author-role">Fleet Manager, Kano Logistics Ltd</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <p class="testimonial-quote">"As an NGO operating in the northeast, duty of care for our field staff is everything. SafeStateNG gives us the live picture we couldn't get anywhere else in Nigeria."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🌍</div>
+        <div>
+          <div class="author-name">Dr. Amaka Eze</div>
+          <div class="author-role">Country Director, Relief Operations Nigeria</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <p class="testimonial-quote">"The missing persons WhatsApp share card helped us locate two children in Enugu. Someone who saw the post called the family. This platform saves lives."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👮</div>
+        <div>
+          <div class="author-name">CSP Ngozi Obi</div>
+          <div class="author-role">Community Policing Officer, Enugu State</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="reveal">
+    <div class="section-tag" style="justify-content:center">Get Started</div>
+    <h2>Nigeria Is Safe<br><em>When You're Informed</em></h2>
+    <p>Join thousands of Nigerians who use SafeStateNG to stay ahead of security threats — before they become headlines.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-primary btn-lg">Download Free App →</a>
+      <a href="mailto:enterprise@safestateng.com" class="btn btn-amber btn-lg">Talk to Enterprise Sales</a>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:22px">
+      Free forever for individuals · No credit card required · Cancel Pro anytime
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo" style="display:inline-flex; margin-bottom:4px">
+      <div class="nav-logo-icon" style="width:34px;height:34px;font-size:18px">🛡️</div>
+      <span class="nav-logo-text" style="font-size:20px; margin-left:10px">SafeStateNG</span>
+    </div>
+    <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
+  </div>
+
+  <div class="footer-col">
+    <h4>Product</h4>
+    <ul>
+      <li><a href="#">Download App</a></li>
+      <li><a href="#">Route Checker</a></li>
+      <li><a href="#">Incident Feed</a></li>
+      <li><a href="#">Missing Persons</a></li>
+      <li><a href="#">News Headlines</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Enterprise</h4>
+    <ul>
+      <li><a href="#">API Access</a></li>
+      <li><a href="#">Team Dashboard</a></li>
+      <li><a href="#">Data Exports</a></li>
+      <li><a href="#">SLA & Uptime</a></li>
+      <li><a href="contact.html">Contact Sales</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="how-we-verify.html">How We Verify</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Use</a></li>
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <p class="footer-disclaimer">
+    SafeStateNG is a community intelligence platform and is not affiliated with the Nigerian Police Force, military, or any government agency. Information presented may be unverified. In an emergency, call 112.
+  </p>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCount(el, target, prefix='', suffix='') {
+    let start = 0;
+    const isFloat = target % 1 !== 0;
+    const duration = 2000;
+    const step = duration / 60;
+    const increment = target / (duration / step);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= target) {
+        start = target;
+        clearInterval(timer);
+      }
+      el.textContent = prefix + (isFloat ? start.toFixed(1) : Math.floor(start).toLocaleString()) + suffix;
+    }, step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(document.getElementById('c1'), 2841);
+        animateCount(document.getElementById('c2'), 36);
+        document.getElementById('c3').textContent = '98.4%';
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statsObserver.observe(document.querySelector('.stats-bar'));
+
+  // Mobile nav toggle (simplified)
+  document.querySelector('nav').addEventListener('click', (e) => {
+    if (e.target.tagName === 'A' && e.target.closest('.nav-links')) {
+      e.preventDefault();
+      const href = e.target.getAttribute('href');
+      if (href.startsWith('#')) {
+        document.querySelector(href)?.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

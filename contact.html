@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+  ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+  .nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+  .nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+  .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:8px;padding:7px 14px;transition:all .2s}
+  .nav-back:hover{color:var(--text);border-color:var(--blue2)}
+  .page-hero{padding:140px 5% 60px;max-width:900px;margin:0 auto}
+  .page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+  .page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
+  .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:16px}
+  .page-hero .lead{font-size:17px;color:var(--sub);max-width:600px;line-height:1.7}
+  /* Layout */
+  .contact-layout{max-width:1100px;margin:0 auto;padding:0 5% 100px;display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start}
+  @media(max-width:860px){.contact-layout{grid-template-columns:1fr}}
+  /* Channels */
+  .channel-list{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+  .channel{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;text-decoration:none;transition:all .25s;cursor:pointer}
+  .channel:hover{border-color:var(--border2);transform:translateX(4px)}
+  .channel-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .channel-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--text);margin-bottom:3px}
+  .channel-detail{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+  .channel-arrow{margin-left:auto;color:var(--faint);font-size:20px;transition:color .2s}
+  .channel:hover .channel-arrow{color:var(--blue2)}
+  .response-times{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+  .response-times h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:14px}
+  .rt-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .rt-row:last-child{border-bottom:none}
+  .rt-label{color:var(--sub)}
+  .rt-val{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+  /* Form */
+  .form-card{background:var(--panel);border:1px solid var(--border2);border-radius:20px;padding:32px;position:sticky;top:88px}
+  .form-card h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--text);margin-bottom:6px}
+  .form-card .form-sub{color:var(--muted);font-size:13px;margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:14px;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:border-color .2s;box-sizing:border-box}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue2)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+  .field select option{background:var(--surface)}
+  .field textarea{resize:vertical;min-height:120px}
+  .submit-btn{width:100%;background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;border:none;border-radius:12px;padding:15px 20px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;box-shadow:0 4px 24px rgba(26,92,255,0.3)}
+  .submit-btn:hover{box-shadow:0 6px 36px rgba(26,92,255,0.5);transform:translateY(-1px)}
+  .form-note{text-align:center;color:var(--faint);font-size:11px;margin-top:10px;line-height:1.5}
+  /* Sections left */
+  .left-section h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--text);margin:0 0 16px}
+  .left-section p{color:var(--sub);font-size:15px;line-height:1.75;margin-bottom:14px}
+  /* Success state */
+  .success{display:none;text-align:center;padding:24px 0}
+  .success .s-icon{font-size:56px;margin-bottom:14px}
+  .success h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;color:var(--green);margin-bottom:8px}
+  .success p{color:var(--sub);font-size:14px}
+  footer{border-top:1px solid var(--border);padding:40px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer p{color:var(--muted);font-size:12px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <a class="nav-back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Get in Touch</div>
+  <h1>Contact Us</h1>
+  <p class="lead">Questions, partnerships, media enquiries, data corrections, or enterprise sales — we read every message and respond to every legitimate enquiry.</p>
+</div>
+
+<div class="contact-layout">
+
+  <!-- LEFT: channels + info -->
+  <div>
+
+    <div class="left-section" style="margin-bottom:36px">
+      <h2>Choose Your Channel</h2>
+      <p>Pick the most relevant channel below. For time-sensitive matters, WhatsApp is fastest. For formal or enterprise enquiries, email is preferred.</p>
+    </div>
+
+    <div class="channel-list">
+
+      <a href="mailto:hello@safestateng.com" class="channel">
+        <div class="channel-icon" style="background:rgba(59,130,246,0.12)">📧</div>
+        <div>
+          <div class="channel-name">General Enquiries</div>
+          <div class="channel-detail">hello@safestateng.com</div>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+
+      <a href="mailto:enterprise@safestateng.com" class="channel">
+        <div class="channel-icon" style="background:rgba(245,158,11,0.12)">🏢</div>
+        <div>
+          <div class="channel-name">Enterprise & Partnerships</div>
+          <div class="channel-detail">enterprise@safestateng.com</div>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+
+      <a href="mailto:press@safestateng.com" class="channel">
+        <div class="channel-icon" style="background:rgba(139,92,246,0.12)">📰</div>
+        <div>
+          <div class="channel-name">Press & Media</div>
+          <div class="channel-detail">press@safestateng.com</div>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+
+      <a href="mailto:privacy@safestateng.com" class="channel">
+        <div class="channel-icon" style="background:rgba(16,185,129,0.12)">🔒</div>
+        <div>
+          <div class="channel-name">Privacy & Data Requests</div>
+          <div class="channel-detail">privacy@safestateng.com</div>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+
+      <a href="https://wa.me/2348000000000" target="_blank" rel="noopener" class="channel">
+        <div class="channel-icon" style="background:rgba(18,140,126,0.15)">💬</div>
+        <div>
+          <div class="channel-name">WhatsApp — Pro Support</div>
+          <div class="channel-detail">Pro subscribers only · +234 800 000 0000</div>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+
+    </div>
+
+    <div class="response-times">
+      <h3>Response Times</h3>
+      <div class="rt-row"><span class="rt-label">General enquiries</span><span class="rt-val">2–3 business days</span></div>
+      <div class="rt-row"><span class="rt-label">Enterprise / sales</span><span class="rt-val">Within 24 hours</span></div>
+      <div class="rt-row"><span class="rt-label">Press & media</span><span class="rt-val">Within 24 hours</span></div>
+      <div class="rt-row"><span class="rt-label">Privacy requests</span><span class="rt-val">Within 14 days (legal requirement)</span></div>
+      <div class="rt-row"><span class="rt-label">WhatsApp — Pro</span><span class="rt-val">Same day, Mon–Sat</span></div>
+      <div class="rt-row"><span class="rt-label">Data corrections</span><span class="rt-val">Within 48 hours</span></div>
+    </div>
+
+    <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:14px;padding:22px 24px;margin-top:24px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--red);margin-bottom:8px">🚨 Not for Emergencies</div>
+      <p style="color:var(--sub);font-size:14px;line-height:1.65;margin:0">This contact page is not monitored for emergency situations. If you or someone you know is in danger, call <strong style="color:var(--text)">112</strong> immediately.</p>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: form -->
+  <div class="form-card">
+    <h2>Send a Message</h2>
+    <p class="form-sub">We'll reply to the email address you provide below.</p>
+
+    <div id="contactForm">
+      <div class="field">
+        <label>Your Name <span style="color:var(--red)">*</span></label>
+        <input type="text" id="fname" placeholder="e.g. Chukwuemeka Obi" required>
+      </div>
+
+      <div class="field">
+        <label>Email Address <span style="color:var(--red)">*</span></label>
+        <input type="email" id="femail" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label>Organisation (optional)</label>
+        <input type="text" id="forg" placeholder="Company, NGO, embassy…">
+      </div>
+
+      <div class="field">
+        <label>Subject <span style="color:var(--red)">*</span></label>
+        <select id="fsubject" required>
+          <option value="" disabled selected>Select a topic…</option>
+          <option>General Question</option>
+          <option>Enterprise / Partnership Enquiry</option>
+          <option>Data Correction Request</option>
+          <option>Press / Media Enquiry</option>
+          <option>Privacy or Data Request</option>
+          <option>Technical Issue / Bug Report</option>
+          <option>Feature Request</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Message <span style="color:var(--red)">*</span></label>
+        <textarea id="fmessage" placeholder="Tell us what you need…" required></textarea>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="submitForm()">
+        Send Message →
+      </button>
+      <p class="form-note">By submitting this form you agree to our <a href="privacy.html" style="color:var(--blue2)">Privacy Policy</a>.<br>We do not share your details with third parties.</p>
+    </div>
+
+    <div class="success" id="successMsg">
+      <div class="s-icon">✅</div>
+      <h3>Message Sent</h3>
+      <p>Thanks for reaching out. We'll reply to your email within our standard response time for that topic.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <div class="footer-links">
+    <a href="about.html">About</a><a href="how-we-verify.html">How We Verify</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const name    = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const subject = document.getElementById('fsubject').value;
+    const message = document.getElementById('fmessage').value.trim();
+
+    if (!name || !email || !subject || !message) {
+      // Highlight empty required fields
+      ['fname','femail','fsubject','fmessage'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#ef4444';
+          el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+        }
+      });
+      return;
+    }
+
+    // Simulate submission
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
