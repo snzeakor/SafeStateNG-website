@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Sources — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;border:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--sub);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--blue2)}
+.btn-primary{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.32)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(26,92,255,0.52);transform:translateY(-1px)}
+
+/* Hero */
+.hero{padding:140px 5% 70px;max-width:880px;margin:0 auto}
+.page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--green)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(52px,7vw,88px);line-height:.93;letter-spacing:-.01em;color:var(--text);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{font-size:18px;color:var(--sub);max-width:580px;line-height:1.7}
+
+/* stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:16px;overflow:hidden;margin:60px 5%;max-width:1100px;margin-left:auto;margin-right:auto}
+.stat-cell{background:var(--panel);padding:24px;text-align:center}
+.stat-num{font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:600;line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* source cards */
+.wrap{max-width:1140px;margin:0 auto;padding:0 5% 80px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px}
+.section-tag::before{content:'';display:block;width:20px;height:2px;background:var(--blue)}
+h2.sh{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(34px,4.5vw,52px);line-height:1;letter-spacing:-.01em;color:var(--text);margin-bottom:14px}
+h2.sh em{font-style:normal;color:var(--green)}
+.sh-sub{font-size:15px;color:var(--sub);max-width:520px;line-height:1.65;margin-bottom:48px}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.source-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;transition:all .25s}
+.source-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.source-logo{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
+.source-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--text);margin-bottom:3px}
+.source-domain{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px}
+.source-desc{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:10px}
+.source-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag-pill{display:inline-flex;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cat-security{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.2)}
+.cat-politics{background:rgba(139,92,246,0.1);color:#8b5cf6;border:1px solid rgba(139,92,246,0.2)}
+.cat-crime{background:rgba(249,115,22,0.1);color:#f97316;border:1px solid rgba(249,115,22,0.2)}
+.cat-general{background:rgba(59,130,246,0.1);color:#3b82f6;border:1px solid rgba(59,130,246,0.2)}
+.cat-military{background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.2)}
+.cat-official{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.2)}
+.tier-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:auto;flex-shrink:0;align-self:flex-start}
+.tier-primary{background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.25)}
+.tier-secondary{background:rgba(148,164,196,0.08);color:var(--muted);border:1px solid var(--border)}
+.tier-official{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.2)}
+
+/* divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0 5% 80px}
+
+/* Community input */
+.community{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:40px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:0 5% 80px;max-width:1100px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.community{grid-template-columns:1fr;padding:28px}}
+.community h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;line-height:1;color:var(--text);margin-bottom:14px}
+.community p{color:var(--sub);font-size:14px;line-height:1.75;margin-bottom:0}
+.community-steps{display:flex;flex-direction:column;gap:14px}
+.c-step{display:flex;gap:14px;align-items:flex-start}
+.c-num{width:32px;height:32px;border-radius:50%;background:rgba(26,92,255,0.1);border:1px solid rgba(26,92,255,0.25);color:var(--blue2);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-step h4{color:var(--text);font-size:14px;font-weight:700;margin-bottom:3px}
+.c-step p{color:var(--sub);font-size:13px;line-height:1.6;margin:0}
+
+/* Coverage map */
+.coverage{padding:0 5% 80px;max-width:1140px;margin:0 auto}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:36px}
+.zone-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.zone-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.zone-states{font-size:12px;color:var(--muted);line-height:1.7}
+.coverage-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* Limitations */
+.limits{background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.15);border-radius:16px;padding:32px 36px;margin:0 5% 80px;max-width:1100px;margin-left:auto;margin-right:auto}
+.limits h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;color:var(--amber);margin-bottom:20px}
+.limits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.limit-item{display:flex;gap:12px;align-items:flex-start}
+.limit-icon{font-size:20px;flex-shrink:0}
+.limit-item h4{color:var(--text);font-size:14px;font-weight:700;margin-bottom:4px}
+.limit-item p{color:var(--sub);font-size:13px;line-height:1.6;margin:0}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--border);padding:52px 5% 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;max-width:220px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col ul{list-style:none}.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted);font-size:12px}
+.footer-disclaimer{color:var(--faint);font-size:11px;max-width:560px;text-align:right;line-height:1.5}
+@media(max-width:900px){.nav-links{display:none}.stats-bar{grid-template-columns:repeat(2,1fr)}.site-footer{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.site-footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="enterprise.html">Enterprise</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="data-sources.html" class="active">Data Sources</a></li>
+    <li><a href="about-us.html">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="about-us.html#contact" class="btn btn-ghost">Contact</a>
+    <a href="pricing.html" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="page-tag">Data Sources</div>
+  <h1>Where Our<br><em>Data Comes</em><br>From.</h1>
+  <p class="lead">Every incident on SafeStateNG comes from one of three source tiers. Here is every source we use, what we trust it for, and where its limits are.</p>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar reveal">
+  <div class="stat-cell"><div class="stat-num" style="color:var(--green)">11</div><div class="stat-lbl">Verified news sources</div></div>
+  <div class="stat-cell"><div class="stat-num" style="color:var(--blue2)">3</div><div class="stat-lbl">Official agency feeds</div></div>
+  <div class="stat-cell"><div class="stat-num" style="color:var(--amber)">37</div><div class="stat-lbl">States + FCT covered</div></div>
+  <div class="stat-cell"><div class="stat-num" style="color:var(--red)">24/7</div><div class="stat-lbl">Continuous monitoring</div></div>
+</div>
+
+<!-- Primary media sources -->
+<div class="wrap reveal">
+  <div class="section-tag">Primary Media Sources</div>
+  <h2 class="sh">Verified<br><em>News Outlets</em></h2>
+  <p class="sh-sub">These are the Nigerian news organisations we monitor continuously. Reports from these sources receive a Medium confidence rating immediately on ingestion, upgradeable to High with corroboration.</p>
+  <div class="sources-grid">
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#dc2626">P</div>
+      <div style="flex:1">
+        <div class="source-name">Punch Nigeria</div>
+        <div class="source-domain">punchng.com</div>
+        <div class="source-desc">Nigeria's highest-circulation newspaper. Strong security and crime desk covering national and state-level incidents across all geopolitical zones.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-crime">Crime</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#16a34a">V</div>
+      <div style="flex:1">
+        <div class="source-name">Vanguard</div>
+        <div class="source-domain">vanguardngr.com</div>
+        <div class="source-desc">Leading national daily with strong coverage of Southern Nigeria incidents, Niger Delta security, and armed conflict reporting.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-politics">Politics</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#2563eb">C</div>
+      <div style="flex:1">
+        <div class="source-name">Channels Television</div>
+        <div class="source-domain">channelstv.com</div>
+        <div class="source-desc">Nigeria's leading TV news network. Often first to broadcast breaking incidents. Verified on-the-ground reporters across all 36 states.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-military">Military</span><span class="tag-pill cat-politics">Politics</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#0891b2">PT</div>
+      <div style="flex:1">
+        <div class="source-name">Premium Times</div>
+        <div class="source-domain">premiumtimesng.com</div>
+        <div class="source-desc">Investigative journalism outlet known for deep reporting on security sector failures, government accountability, and banditry in the North West.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-crime">Crime</span><span class="tag-pill cat-politics">Politics</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#7c3aed">N</div>
+      <div style="flex:1">
+        <div class="source-name">The Nation Nigeria</div>
+        <div class="source-domain">thenationonline.net</div>
+        <div class="source-desc">National daily with wide geopolitical reach. Particularly strong on South West security incidents and Lagos-based crime reporting.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#b45309">DT</div>
+      <div style="flex:1">
+        <div class="source-name">Daily Trust</div>
+        <div class="source-domain">dailytrust.com</div>
+        <div class="source-desc">Northern Nigeria's most-read newspaper. Unmatched coverage of Borno, Adamawa, Zamfara, Katsina and North East/North West security events.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-military">Military</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-primary">Primary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#9333ea">SR</div>
+      <div style="flex:1">
+        <div class="source-name">Sahara Reporters</div>
+        <div class="source-domain">saharareporters.com</div>
+        <div class="source-desc">Diaspora-founded investigative outlet. Often breaks stories on security events ignored by mainstream media. Used as corroborating source, not primary.</div>
+        <div class="source-tags"><span class="tag-pill cat-crime">Crime</span><span class="tag-pill cat-politics">Politics</span></div>
+      </div>
+      <span class="tier-badge tier-secondary">Secondary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#0f766e">TD</div>
+      <div style="flex:1">
+        <div class="source-name">ThisDay Live</div>
+        <div class="source-domain">thisdaylive.com</div>
+        <div class="source-desc">Business-focused national daily with strong Abuja and South South security desk. Reliable for FCT and oil sector incidents.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-secondary">Secondary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#1d4ed8">TW</div>
+      <div style="flex:1">
+        <div class="source-name">Tribune Online</div>
+        <div class="source-domain">tribuneonlineng.com</div>
+        <div class="source-desc">Nigeria's oldest newspaper. Strong South West regional coverage. Ibadan, Ogun, Ekiti, Osun, and Ondo state incidents well represented.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-crime">Crime</span></div>
+      </div>
+      <span class="tier-badge tier-secondary">Secondary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#166534">BN</div>
+      <div style="flex:1">
+        <div class="source-name">BusinessDay NG</div>
+        <div class="source-domain">businessday.ng</div>
+        <div class="source-desc">Nigeria's leading business newspaper. Used primarily for economic security events: pipeline vandalism, oil theft, port disruptions.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-general">General</span></div>
+      </div>
+      <span class="tier-badge tier-secondary">Secondary</span>
+    </div>
+
+    <div class="source-card">
+      <div class="source-logo" style="background:#374151">GN</div>
+      <div style="flex:1">
+        <div class="source-name">Guardian Nigeria</div>
+        <div class="source-domain">guardian.ng</div>
+        <div class="source-desc">Authoritative national broadsheet. Cross-referenced for high-severity incidents where editorial standards are important to confidence scoring.</div>
+        <div class="source-tags"><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-politics">Politics</span></div>
+      </div>
+      <span class="tier-badge tier-secondary">Secondary</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Official feeds -->
+<div class="wrap reveal" style="padding-top:0">
+  <div class="section-tag">Official Sources</div>
+  <h2 class="sh">Government &<br><em>Agency Feeds</em></h2>
+  <p class="sh-sub">Official statements from Nigerian security and emergency agencies. When an official source confirms an incident, confidence is automatically upgraded to High.</p>
+  <div class="sources-grid">
+
+    <div class="source-card" style="border-color:rgba(245,158,11,0.2)">
+      <div class="source-logo" style="background:#1e40af">NPF</div>
+      <div style="flex:1">
+        <div class="source-name">Nigeria Police Force</div>
+        <div class="source-domain">npf.gov.ng · Force PRO Statements</div>
+        <div class="source-desc">Official press releases from the Nigeria Police Force Public Relations Office and state command spokespeople. Used to confirm, update, and close incidents.</div>
+        <div class="source-tags"><span class="tag-pill cat-official">Official</span><span class="tag-pill cat-security">Security</span><span class="tag-pill cat-crime">Crime</span></div>
+      </div>
+      <span class="tier-badge tier-official">Official</span>
+    </div>
+
+    <div class="source-card" style="border-color:rgba(245,158,11,0.2)">
+      <div class="source-logo" style="background:#166534">NEMA</div>
+      <div style="flex:1">
+        <div class="source-name">NEMA</div>
+        <div class="source-domain">nema.gov.ng · Emergency Bulletins</div>
+        <div class="source-desc">National Emergency Management Agency bulletins covering floods, fire, and mass casualty events. Primary source for natural disaster incidents.</div>
+        <div class="source-tags"><span class="tag-pill cat-official">Official</span><span class="tag-pill cat-security">Security</span></div>
+      </div>
+      <span class="tier-badge tier-official">Official</span>
+    </div>
+
+    <div class="source-card" style="border-color:rgba(245,158,11,0.2)">
+      <div class="source-logo" style="background:#7f1d1d">DHQ</div>
+      <div style="flex:1">
+        <div class="source-name">Defence HQ Press Releases</div>
+        <div class="source-domain">defence.gov.ng · Official Communiqués</div>
+        <div class="source-desc">Nigerian Army, Navy, and Air Force joint communiqués. Used for confirmed military operations, troop deployments, and neutralisation reports.</div>
+        <div class="source-tags"><span class="tag-pill cat-official">Official</span><span class="tag-pill cat-military">Military</span></div>
+      </div>
+      <span class="tier-badge tier-official">Official</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Community reports -->
+<div class="community reveal">
+  <div>
+    <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px">
+      <span style="display:block;width:20px;height:2px;background:var(--blue)"></span>Community Reports
+    </div>
+    <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--text);margin-bottom:14px">Nigerians<br>Helping Nigerians.</h2>
+    <p style="color:var(--sub);font-size:14px;line-height:1.75">A significant portion of our earliest and most localised reports come from SafeStateNG users on the ground. Community reports enter the system with Low confidence and rise to Medium or High only with corroboration from media or official sources.</p>
+    <p style="color:var(--sub);font-size:14px;line-height:1.75;margin-top:10px">Submitting reports is anonymous by default. We never attribute an incident to the name or identity of the person who reported it.</p>
+  </div>
+  <div class="community-steps">
+    <div class="c-step">
+      <div class="c-num">1</div>
+      <div><h4>User Submits Report</h4><p>From the app, any user can submit an incident with location, type, and description. Photo evidence is optional.</p></div>
+    </div>
+    <div class="c-step">
+      <div class="c-num">2</div>
+      <div><h4>Assigned Low Confidence</h4><p>The report appears in the feed immediately as Low confidence — visible but clearly labelled as unverified.</p></div>
+    </div>
+    <div class="c-step">
+      <div class="c-num">3</div>
+      <div><h4>Cross-Referenced</h4><p>Our system checks for corroborating reports, news coverage, or official confirmation. Confidence rises as matches are found.</p></div>
+    </div>
+    <div class="c-step">
+      <div class="c-num">4</div>
+      <div><h4>Editorial Review</h4><p>High-severity incidents receive human editorial review before confidence is elevated above Medium.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Coverage by zone -->
+<div class="coverage reveal">
+  <div class="section-tag">Geographic Coverage</div>
+  <h2 class="sh">All 36 States.<br><em>All Zones.</em></h2>
+  <p style="color:var(--sub);font-size:15px;line-height:1.65;max-width:520px;margin-bottom:0">We maintain dedicated source monitoring for all six geopolitical zones, with at least one primary source outlet specialising in each.</p>
+  <div class="zone-grid">
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#ef4444"></div>North East</div><div class="zone-states">Borno, Yobe, Adamawa, Bauchi, Gombe, Taraba</div></div>
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#f97316"></div>North West</div><div class="zone-states">Kano, Kaduna, Katsina, Zamfara, Kebbi, Sokoto, Jigawa</div></div>
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#eab308"></div>North Central</div><div class="zone-states">Niger, Benue, Kogi, Kwara, Nasarawa, Plateau, FCT</div></div>
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#10b981"></div>South West</div><div class="zone-states">Lagos, Ogun, Oyo, Osun, Ekiti, Ondo</div></div>
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#3b82f6"></div>South East</div><div class="zone-states">Anambra, Enugu, Imo, Ebonyi, Abia</div></div>
+    <div class="zone-card"><div class="zone-name"><div class="coverage-dot" style="background:#8b5cf6"></div>South South</div><div class="zone-states">Rivers, Delta, Bayelsa, Cross River, Akwa Ibom, Edo</div></div>
+  </div>
+</div>
+
+<!-- Limitations -->
+<div class="limits reveal">
+  <h2>Known Limitations</h2>
+  <div class="limits-grid">
+    <div class="limit-item"><span class="limit-icon">📡</span><div><h4>Rural Reporting Gaps</h4><p>Incidents in remote LGAs with limited media presence may take hours or days to be reported. Our coverage is strongest in state capitals and major urban corridors.</p></div></div>
+    <div class="limit-item"><span class="limit-icon">⏱️</span><div><h4>Publication Lag</h4><p>Even our fastest sources typically publish 30–90 minutes after an incident. For real-time operational intelligence, always supplement with local contacts.</p></div></div>
+    <div class="limit-item"><span class="limit-icon">🔄</span><div><h4>Unresolved Reports</h4><p>Some incidents are never formally resolved in media. We may mark incidents Resolved based on the absence of updates after 30 days — which may not reflect reality.</p></div></div>
+    <div class="limit-item"><span class="limit-icon">🚫</span><div><h4>What We Don't Use</h4><p>We do not ingest anonymous Telegram channels, unverified WhatsApp forwards, personal blogs, or social media posts as standalone sources.</p></div></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a class="nav-logo" href="index.html" style="display:inline-flex;margin-bottom:4px">
+      <div class="nav-logo-icon" style="width:34px;height:34px;font-size:18px">🛡️</div>
+      <span class="nav-logo-text" style="font-size:20px;margin-left:10px">SafeStateNG</span>
+    </a>
+    <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
+  </div>
+  <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html#incident-feed">Incident Feed</a></li><li><a href="features.html#route-checker">Route Checker</a></li><li><a href="features.html#missing-persons">Missing Persons</a></li><li><a href="features.html#news-headlines">News Headlines</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+  <div class="footer-col"><h4>Enterprise</h4><ul><li><a href="enterprise.html#api-access">API Access</a></li><li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li><li><a href="enterprise.html#data-exports">Data Exports</a></li><li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li><li><a href="enterprise.html#contact-sales">Contact Sales</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="about-us.html">About</a></li><li><a href="about-us.html#verify">How We Verify</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="about-us.html#contact">Contact</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <p class="footer-disclaimer">Not affiliated with the Nigerian Police Force, military, or any government agency. In an emergency, call 112.</p>
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

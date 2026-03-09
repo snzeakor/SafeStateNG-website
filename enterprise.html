@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;border:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--sub);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--blue2)}
+.btn-primary{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.32)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(26,92,255,0.52);transform:translateY(-1px)}
+.btn-amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;font-weight:700;box-shadow:0 4px 20px rgba(245,158,11,0.28)}
+.btn-amber:hover{box-shadow:0 6px 30px rgba(245,158,11,0.48);transform:translateY(-1px)}
+.btn-lg{padding:14px 30px;font-size:15px;border-radius:10px}
+
+.hero{padding:140px 5% 80px;max-width:1000px;margin:0 auto;position:relative}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--amber)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(52px,7vw,88px);line-height:.93;letter-spacing:-.01em;color:var(--text);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{font-size:18px;color:var(--sub);max-width:600px;line-height:1.7;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* section utility */
+.wrap{max-width:1140px;margin:0 auto;padding:80px 5%}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.section-tag::before{content:'';display:block;width:20px;height:2px;background:var(--amber)}
+h2.sh{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(36px,5vw,54px);line-height:1;letter-spacing:-.01em;color:var(--text);margin-bottom:14px}
+h2.sh em{font-style:normal;color:var(--amber)}
+.sub{font-size:16px;color:var(--sub);max-width:540px;line-height:1.65;margin-bottom:0}
+
+/* who we serve */
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:48px}
+.client-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:all .25s;cursor:default}
+.client-card:hover{border-color:rgba(245,158,11,0.35);box-shadow:0 0 40px rgba(245,158,11,0.06);transform:translateY(-3px)}
+.client-icon{font-size:36px;margin-bottom:12px}
+.client-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:7px}
+.client-card p{color:var(--sub);font-size:13px;line-height:1.65}
+
+/* divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0 5%}
+
+/* API section */
+.api-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.code-block{background:#000;border:1px solid var(--border2);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.code-bar{background:#0d1117;padding:10px 16px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border)}
+.code-dot{width:10px;height:10px;border-radius:50%}
+.code-lang{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)}
+pre{padding:22px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;overflow-x:auto;color:#e2e8f0}
+.k{color:#f472b6}.s{color:#86efac}.c{color:#6b7280}.n{color:#93c5fd}.v{color:#fbbf24}
+
+/* endpoint list */
+.endpoint-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.endpoint{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 16px;display:flex;gap:12px;align-items:flex-start}
+.method{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;flex-shrink:0;margin-top:1px}
+.get{background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.2)}
+.post{background:rgba(59,130,246,0.12);color:#3b82f6;border:1px solid rgba(59,130,246,0.2)}
+.endpoint-path{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);margin-bottom:3px}
+.endpoint-desc{font-size:12px;color:var(--muted)}
+
+/* team dashboard */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.dash-mockup{background:var(--surface);border:1px solid var(--border2);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.5)}
+.dash-bar{background:var(--panel);padding:11px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.dash-dot{width:9px;height:9px;border-radius:50%}
+.dash-title{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:4px}
+.dash-seat-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--border);font-size:12px}
+.dash-badge{padding:2px 8px;border-radius:5px;font-size:9px;font-weight:700;text-transform:uppercase}
+
+/* data exports */
+.export-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
+.export-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.export-card:hover{border-color:rgba(245,158,11,0.3)}
+.export-icon{font-size:28px}
+.export-card h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;color:var(--text)}
+.export-card p{color:var(--sub);font-size:13px;line-height:1.6}
+.export-format{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--amber);background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:4px;padding:2px 7px;margin-top:4px}
+
+/* SLA */
+.sla-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.sla-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center}
+.sla-num{font-family:'IBM Plex Mono',monospace;font-size:42px;font-weight:600;line-height:1;margin-bottom:6px}
+.sla-label{font-size:13px;color:var(--muted)}
+
+/* contact form */
+.contact-grid{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:start}
+@media(max-width:860px){.contact-grid,.api-grid,.dash-grid{grid-template-columns:1fr}}
+.form-card{background:var(--panel);border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:32px}
+.form-card h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:var(--text);margin-bottom:5px}
+.form-card .form-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:11px 14px;color:var(--text);font-size:14px;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--amber)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field select option{background:var(--surface)}
+.field textarea{resize:vertical;min-height:110px}
+.submit-btn{width:100%;background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;border:none;border-radius:10px;padding:14px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(245,158,11,0.28)}
+.submit-btn:hover{box-shadow:0 6px 30px rgba(245,158,11,0.48);transform:translateY(-1px)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--border);padding:52px 5% 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;max-width:220px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted);font-size:12px}
+.footer-disclaimer{color:var(--faint);font-size:11px;max-width:560px;text-align:right;line-height:1.5}
+@media(max-width:900px){.nav-links{display:none}.site-footer{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.site-footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="enterprise.html" class="active">Enterprise</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="data-sources.html">Data Sources</a></li>
+    <li><a href="about-us.html">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="about-us.html#contact" class="btn btn-ghost">Contact</a>
+    <a href="#contact-sales" class="btn btn-amber">Talk to Sales →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="page-tag">Enterprise</div>
+  <h1>Security Intelligence<br>for <em>Organisations</em><br>That Can't Afford to Guess.</h1>
+  <p class="lead">SafeStateNG Enterprise gives NGOs, embassies, logistics companies, and oil operators the structured security intelligence layer their teams need to operate safely across Nigeria.</p>
+  <div class="hero-actions">
+    <a href="#contact-sales" class="btn btn-amber btn-lg">Talk to Sales →</a>
+    <a href="#api-access" class="btn btn-ghost btn-lg">View API Docs</a>
+  </div>
+</div>
+
+<!-- WHO WE SERVE -->
+<div class="wrap reveal">
+  <div class="section-tag">Who We Serve</div>
+  <h2 class="sh">Built for<br><em>High-Stakes</em> Teams</h2>
+  <p class="sub">Any organisation with people or assets moving across Nigeria benefits from SafeStateNG Enterprise.</p>
+  <div class="clients">
+    <div class="client-card"><div class="client-icon">🏛️</div><h3>Embassies & Consulates</h3><p>Real-time risk briefings for diplomatic staff. Travel advisories, state-level threat scores, and weekly security digests for duty-of-care compliance.</p></div>
+    <div class="client-card"><div class="client-icon">⛽</div><h3>Oil & Gas Companies</h3><p>Route safety for field operations in the Delta, Niger Basin, and northern corridors. API integration with fleet management and HR systems.</p></div>
+    <div class="client-card"><div class="client-icon">🌍</div><h3>NGOs & INGOs</h3><p>Field staff safety monitoring across all 36 states. Incident alerts for project regions. Exportable data for donor reports and risk assessments.</p></div>
+    <div class="client-card"><div class="client-icon">🚛</div><h3>Logistics & Haulage</h3><p>Pre-dispatch route checks for drivers. Real-time alerts for active roadblocks and incidents along delivery corridors. WhatsApp alerts for dispatch teams.</p></div>
+    <div class="client-card"><div class="client-icon">🏦</div><h3>Insurance Companies</h3><p>License our risk scores for dynamic policy pricing. State-level incident rates and trend data delivered via API for actuarial teams.</p></div>
+    <div class="client-card"><div class="client-icon">📡</div><h3>Media & Newsrooms</h3><p>Real-time verified incident feed for editorial teams. Data API for maps and infographics. Attribution-ready exports for breaking news.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- API ACCESS -->
+<div id="api-access" class="wrap reveal">
+  <div class="section-tag">API Access</div>
+  <h2 class="sh">Integrate<br><em>Security Data</em><br>Into Your Systems.</h2>
+  <p class="sub" style="margin-bottom:48px">A clean RESTful JSON API with webhook support. Pull live incidents, risk scores, and route data directly into your fleet management, HR, or dashboarding tools.</p>
+  <div class="api-grid">
+    <div>
+      <div class="endpoint-list">
+        <div class="endpoint"><span class="method get">GET</span><div><div class="endpoint-path">/v1/incidents</div><div class="endpoint-desc">Paginated list of all incidents. Filter by state, type, status, date range.</div></div></div>
+        <div class="endpoint"><span class="method get">GET</span><div><div class="endpoint-path">/v1/incidents/:id</div><div class="endpoint-desc">Full detail for a single incident including update timeline.</div></div></div>
+        <div class="endpoint"><span class="method get">GET</span><div><div class="endpoint-path">/v1/risk/:state</div><div class="endpoint-desc">Current risk level for a state: Low / Moderate / High + incident count.</div></div></div>
+        <div class="endpoint"><span class="method get">GET</span><div><div class="endpoint-path">/v1/route?from=&to=</div><div class="endpoint-desc">BFS route between two states with per-state risk breakdown.</div></div></div>
+        <div class="endpoint"><span class="method post">POST</span><div><div class="endpoint-path">/v1/webhooks</div><div class="endpoint-desc">Register a URL to receive real-time incident events as they occur.</div></div></div>
+        <div class="endpoint"><span class="method get">GET</span><div><div class="endpoint-path">/v1/missing</div><div class="endpoint-desc">Active missing persons cases. Filter by state, date, or keyword.</div></div></div>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#10b981"></div>
+        <span class="code-lang">JavaScript</span>
+      </div>
+<pre><span class="c">// Fetch active incidents in Kaduna</span>
+<span class="k">const</span> <span class="n">response</span> = <span class="k">await</span> <span class="n">fetch</span>(
+  <span class="s">'https://api.safestateng.com/v1/incidents'</span> +
+  <span class="s">'?state=Kaduna&status=Ongoing'</span>,
+  {
+    <span class="n">headers</span>: {
+      <span class="s">'Authorization'</span>: <span class="s">`Bearer <span class="v">${API_KEY}</span>`</span>,
+      <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>
+    }
+  }
+);
+
+<span class="k">const</span> <span class="n">data</span> = <span class="k">await</span> <span class="n">response</span>.<span class="n">json</span>();
+<span class="c">// { incidents: [...], total: 4, page: 1 }</span>
+
+<span class="c">// Register webhook for real-time events</span>
+<span class="k">await</span> <span class="n">fetch</span>(<span class="s">'https://api.safestateng.com/v1/webhooks'</span>, {
+  <span class="n">method</span>: <span class="s">'POST'</span>,
+  <span class="n">body</span>: <span class="n">JSON</span>.<span class="n">stringify</span>({
+    <span class="n">url</span>: <span class="s">'https://yourapp.com/safety-webhook'</span>,
+    <span class="n">events</span>: [<span class="s">'incident.created'</span>, <span class="s">'incident.resolved'</span>],
+    <span class="n">states</span>: [<span class="s">'Lagos'</span>, <span class="s">'Rivers'</span>, <span class="s">'Delta'</span>]
+  })
+});</pre>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TEAM DASHBOARD -->
+<div id="team-dashboard" class="wrap reveal">
+  <div class="section-tag">Team Dashboard</div>
+  <h2 class="sh">One Dashboard.<br><em>Your Whole</em> Team.</h2>
+  <p class="sub" style="margin-bottom:48px">Enterprise accounts include a multi-seat team dashboard. Add staff, assign regions, set alert profiles, and see who has acknowledged which alerts — from a single admin panel.</p>
+  <div class="dash-grid">
+    <div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:14px">
+        <li style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px"><span style="font-size:22px;flex-shrink:0">👥</span><div><div style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:4px">Multi-Seat Access</div><div style="color:var(--sub);font-size:13px;line-height:1.6">Add up to 50 team members. Set roles: Admin, Manager, Viewer. Control who can submit reports or update incident status.</div></div></li>
+        <li style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px"><span style="font-size:22px;flex-shrink:0">📍</span><div><div style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:4px">Region Assignments</div><div style="color:var(--sub);font-size:13px;line-height:1.6">Assign staff to specific states or corridors. Alerts route to the right people — your Lagos team gets Lagos alerts, not Borno ones.</div></div></li>
+        <li style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px"><span style="font-size:22px;flex-shrink:0">✅</span><div><div style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:4px">Acknowledgement Tracking</div><div style="color:var(--sub);font-size:13px;line-height:1.6">See who has read and acknowledged each alert. Generate compliance reports for duty-of-care documentation.</div></div></li>
+        <li style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px"><span style="font-size:22px;flex-shrink:0">📊</span><div><div style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:4px">Team Analytics</div><div style="color:var(--sub);font-size:13px;line-height:1.6">Dashboard showing alert response rates, active incidents by assigned region, and team-level risk exposure summaries.</div></div></li>
+      </ul>
+    </div>
+    <div class="dash-mockup">
+      <div class="dash-bar">
+        <div class="dash-dot" style="background:#ef4444"></div>
+        <div class="dash-dot" style="background:#f59e0b"></div>
+        <div class="dash-dot" style="background:#10b981"></div>
+        <span class="dash-title">Team Dashboard — Admin</span>
+      </div>
+      <div style="padding:14px">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Team Members · 8 Active</div>
+        <div class="dash-seat-row"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Emeka Okafor</div><div style="font-size:10px;color:var(--muted)">Lagos · Rivers · Delta</div></div><span class="dash-badge" style="background:rgba(26,92,255,0.12);color:#3b82f6;border:1px solid rgba(26,92,255,0.2)">Admin</span></div>
+        <div class="dash-seat-row"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Aisha Bello</div><div style="font-size:10px;color:var(--muted)">Kaduna · Kano · Zamfara</div></div><span class="dash-badge" style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.2)">Manager</span></div>
+        <div class="dash-seat-row"><div><div style="font-size:12px;font-weight:600;color:var(--text)">John Adeyemi</div><div style="font-size:10px;color:var(--muted)">Ogun · Oyo · Osun</div></div><span class="dash-badge" style="background:rgba(148,164,196,0.08);color:var(--muted);border:1px solid var(--border)">Viewer</span></div>
+        <div class="dash-seat-row"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Dr. Ngozi Obi</div><div style="font-size:10px;color:var(--muted)">Enugu · Anambra · Imo</div></div><span class="dash-badge" style="background:rgba(148,164,196,0.08);color:var(--muted);border:1px solid var(--border)">Viewer</span></div>
+        <div style="margin:12px 0 8px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:9px;padding:10px 12px">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:6px">Alert Acknowledgements · Last 24h</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--sub)">Kaduna Kidnapping</span><span style="color:#10b981;font-weight:700">6/8 ✓</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--sub)">Lagos Armed Robbery</span><span style="color:#f59e0b;font-weight:700">3/8 pending</span></div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:8px;padding:10px 12px;border:1px solid var(--border)">
+          <div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px">Active Incidents by Region</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--sub)">North West</span><span style="color:#ef4444;font-family:'IBM Plex Mono',monospace;font-weight:600">4 active</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--sub)">South South</span><span style="color:#f59e0b;font-family:'IBM Plex Mono',monospace;font-weight:600">2 active</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--sub)">South West</span><span style="color:#10b981;font-family:'IBM Plex Mono',monospace;font-weight:600">0 active</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DATA EXPORTS -->
+<div id="data-exports" class="wrap reveal">
+  <div class="section-tag">Data Exports</div>
+  <h2 class="sh">Your Data.<br><em>Your Format.</em></h2>
+  <p class="sub">Export any dataset from SafeStateNG for use in your own reporting, compliance documentation, or risk management systems.</p>
+  <div class="export-types">
+    <div class="export-card"><div class="export-icon">📄</div><h3>Incident Reports</h3><p>Full incident history with type, state, LGA, status, confidence, casualties, and update timeline.</p><span class="export-format">.CSV</span><span class="export-format" style="margin-left:4px">.JSON</span><span class="export-format" style="margin-left:4px">.PDF</span></div>
+    <div class="export-card"><div class="export-icon">📊</div><h3>Risk Summaries</h3><p>State-level risk scores by week or month. Suitable for donor reports, board presentations, and insurance filings.</p><span class="export-format">.XLSX</span><span class="export-format" style="margin-left:4px">.PDF</span></div>
+    <div class="export-card"><div class="export-icon">🗺️</div><h3>Geographic Data</h3><p>Incident coordinates and state risk scores as GeoJSON for import into mapping tools like QGIS or ArcGIS.</p><span class="export-format">.GeoJSON</span><span class="export-format" style="margin-left:4px">.KML</span></div>
+    <div class="export-card"><div class="export-icon">📰</div><h3>Weekly Digests</h3><p>Formatted PDF security briefings covering your assigned states, suitable for team distribution and executive reporting.</p><span class="export-format">.PDF</span></div>
+  </div>
+  <div style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:12px;padding:20px 24px;margin-top:28px;display:flex;gap:14px;align-items:flex-start">
+    <span style="font-size:22px;flex-shrink:0">⚠️</span>
+    <p style="color:var(--sub);font-size:14px;line-height:1.7;margin:0">All exports use anonymised data. No personal identifiers for individuals submitting reports are included in any export file. Missing person cases require explicit consent before inclusion.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SLA -->
+<div id="sla" class="wrap reveal">
+  <div class="section-tag">SLA &amp; Uptime</div>
+  <h2 class="sh">Infrastructure You<br>Can <em>Depend On.</em></h2>
+  <p class="sub">Enterprise accounts come with a formal Service Level Agreement covering uptime, response times, and incident communication.</p>
+  <div class="sla-grid">
+    <div class="sla-card"><div class="sla-num" style="color:var(--green)">99.9%</div><div class="sla-label">Guaranteed uptime per calendar month</div></div>
+    <div class="sla-card"><div class="sla-num" style="color:var(--blue2)">&lt;200ms</div><div class="sla-label">API response time (p95)</div></div>
+    <div class="sla-card"><div class="sla-num" style="color:var(--amber)">15 min</div><div class="sla-label">Critical incident notification time</div></div>
+    <div class="sla-card"><div class="sla-num" style="color:var(--red)">2 hrs</div><div class="sla-label">Max resolution time for P1 outages</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:28px">
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:12px"><span style="font-size:22px">📋</span><div><div style="color:var(--text);font-weight:700;font-size:14px;margin-bottom:4px">Formal SLA Document</div><div style="color:var(--sub);font-size:13px">Signed SLA provided with every Enterprise contract, specifying remedies for downtime.</div></div></div>
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:12px"><span style="font-size:22px">📊</span><div><div style="color:var(--text);font-weight:700;font-size:14px;margin-bottom:4px">Status Page</div><div style="color:var(--sub);font-size:13px">Real-time system status page with historical uptime data, accessible to all Enterprise clients.</div></div></div>
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:12px"><span style="font-size:22px">🔔</span><div><div style="color:var(--text);font-weight:700;font-size:14px;margin-bottom:4px">Proactive Incident Comms</div><div style="color:var(--sub);font-size:13px">We notify you before planned maintenance and during unplanned outages — not after.</div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT SALES -->
+<div id="contact-sales" class="wrap reveal">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag">Contact Sales</div>
+      <h2 class="sh">Let's Talk<br><em>Enterprise.</em></h2>
+      <p style="color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:24px">Enterprise pricing starts at ₦50,000/month with a minimum 3-month contract. We customise packages based on seat count, states covered, API call volume, and export frequency.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--panel);border:1px solid var(--border);border-radius:11px"><span style="font-size:20px">📧</span><div><div style="color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Email</div><a href="mailto:enterprise@safestateng.com" style="color:var(--blue2);font-size:14px;font-weight:600;text-decoration:none">enterprise@safestateng.com</a></div></div>
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--panel);border:1px solid var(--border);border-radius:11px"><span style="font-size:20px">💬</span><div><div style="color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">WhatsApp</div><span style="color:var(--sub);font-size:14px">+234 800 000 0000 (Enterprise line)</span></div></div>
+        <div style="padding:14px 18px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:11px"><div style="color:var(--amber);font-size:13px;font-weight:700;margin-bottom:5px">Response Time</div><div style="color:var(--sub);font-size:13px">Enterprise enquiries receive a response within 24 hours on business days.</div></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h2>Start the Conversation</h2>
+      <p class="form-sub">Tell us about your organisation and we'll put together a tailored proposal.</p>
+      <div class="field"><label>Organisation Name *</label><input type="text" placeholder="e.g. Relief Operations Nigeria"></div>
+      <div class="field"><label>Contact Name *</label><input type="text" placeholder="Your name"></div>
+      <div class="field"><label>Email *</label><input type="email" placeholder="you@organisation.com"></div>
+      <div class="field"><label>Organisation Type</label>
+        <select>
+          <option value="" disabled selected>Select type…</option>
+          <option>Embassy / Consulate</option>
+          <option>NGO / INGO</option>
+          <option>Oil & Gas Company</option>
+          <option>Logistics / Transport</option>
+          <option>Insurance</option>
+          <option>Media / Newsroom</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Number of Staff / Seats Needed</label>
+        <select>
+          <option value="" disabled selected>Select range…</option>
+          <option>1–5 seats</option>
+          <option>6–20 seats</option>
+          <option>21–50 seats</option>
+          <option>50+ seats</option>
+        </select>
+      </div>
+      <div class="field"><label>Tell Us About Your Needs</label><textarea placeholder="States of operation, API requirements, reporting needs…"></textarea></div>
+      <button class="submit-btn" onclick="this.textContent='Message Sent ✓';this.style.background='#10b981';this.style.color='#fff'">Send Enterprise Enquiry →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a class="nav-logo" href="index.html" style="display:inline-flex;margin-bottom:4px">
+      <div class="nav-logo-icon" style="width:34px;height:34px;font-size:18px">🛡️</div>
+      <span class="nav-logo-text" style="font-size:20px;margin-left:10px">SafeStateNG</span>
+    </a>
+    <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
+  </div>
+  <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html#incident-feed">Incident Feed</a></li><li><a href="features.html#route-checker">Route Checker</a></li><li><a href="features.html#missing-persons">Missing Persons</a></li><li><a href="features.html#news-headlines">News Headlines</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+  <div class="footer-col"><h4>Enterprise</h4><ul><li><a href="enterprise.html#api-access">API Access</a></li><li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li><li><a href="enterprise.html#data-exports">Data Exports</a></li><li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li><li><a href="enterprise.html#contact-sales">Contact Sales</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="about-us.html">About</a></li><li><a href="about-us.html#verify">How We Verify</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="about-us.html#contact">Contact</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <p class="footer-disclaimer">Not affiliated with the Nigerian Police Force, military, or any government agency. In an emergency, call 112.</p>
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

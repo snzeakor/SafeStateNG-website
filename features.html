@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;border:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--sub);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--blue2)}
+.btn-primary{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.32)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(26,92,255,0.52);transform:translateY(-1px)}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px}
+.btn-amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;box-shadow:0 4px 20px rgba(245,158,11,0.28)}
+
+/* page hero */
+.hero{padding:140px 5% 70px;max-width:960px;margin:0 auto}
+.page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+.page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(52px,7vw,88px);line-height:.93;letter-spacing:-.01em;color:var(--text);margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#1a5cff,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .lead{font-size:18px;color:var(--sub);max-width:580px;line-height:1.7}
+
+/* feature nav strip */
+.feat-nav{position:sticky;top:68px;z-index:50;background:rgba(2,8,16,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto;padding:0 5%}
+.feat-nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:16px 18px;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;letter-spacing:.02em}
+.feat-nav a:hover{color:var(--sub)}
+.feat-nav a.active{color:var(--text);border-bottom-color:var(--blue)}
+
+/* feature sections */
+.feat{padding:90px 5%;max-width:1180px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.feat-grid.flip{direction:rtl}
+.feat-grid.flip>*{direction:ltr}
+.feat-text .tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.feat-text .tag::before{content:'';display:block;width:18px;height:2px}
+.feat-text h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--text);margin-bottom:14px;letter-spacing:-.01em}
+.feat-text p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:14px}
+.feat-text .bullet-list{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.feat-text .bullet-list li{display:flex;gap:10px;align-items:flex-start;color:var(--sub);font-size:14px;line-height:1.6}
+.feat-text .bullet-list li::before{content:'✓';color:var(--green);font-weight:800;flex-shrink:0;margin-top:1px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.pro-badge{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.28);color:var(--amber)}
+.free-badge{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--green)}
+
+/* ── APP MOCKUP FRAMES ── */
+.mockup{background:var(--surface);border:1px solid var(--border2);border-radius:18px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.6),0 0 60px rgba(26,92,255,0.06);position:relative}
+.mockup-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+.dot{width:9px;height:9px;border-radius:50%}
+.mockup-title{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:8px}
+.live-dot{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:10px;color:var(--green);font-family:'IBM Plex Mono',monospace}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Overview mockup */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
+.sm-stat{background:var(--panel);border-radius:9px;padding:10px 12px;border:1px solid var(--border)}
+.sm-num{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;line-height:1}
+.sm-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.map-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 12px 12px}
+.state-cell{border-radius:5px;padding:5px 3px;text-align:center;font-size:8px;font-weight:700}
+.inc-row{margin:0 12px 8px;background:var(--panel);border-radius:9px;padding:10px 12px;display:flex;gap:10px;align-items:center;border:1px solid var(--border)}
+.inc-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.inc-type{font-size:11px;font-weight:700;color:var(--text)}
+.inc-loc{font-size:10px;color:var(--muted);margin-top:1px}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-left:auto}
+
+/* Route mockup */
+.route-input{margin:12px;background:var(--panel);border-radius:10px;padding:14px;border:1px solid var(--border)}
+.route-field{background:var(--bg);border:1px solid var(--border2);border-radius:7px;padding:8px 10px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.route-arrow{text-align:center;color:var(--muted);font-size:11px;margin:4px 0}
+.route-result{margin:0 12px 12px}
+.route-verdict{border-radius:9px;padding:10px 14px;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px}
+.route-state{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--panel);border-radius:7px;margin-bottom:5px;font-size:11px;border:1px solid var(--border)}
+
+/* News mockup */
+.news-source-bar{display:flex;gap:6px;padding:10px 12px;overflow-x:hidden}
+.src-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:16px;font-size:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.news-card{margin:0 12px 8px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+.news-src-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.news-abbr{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.news-headline{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:5px}
+.news-summary{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* Missing mockup */
+.missing-card{margin:0 12px 10px;background:var(--panel);border-radius:11px;overflow:hidden;border:1px solid rgba(220,38,38,0.2)}
+.missing-header{background:linear-gradient(135deg,#7f1d1d,#991b1b);padding:7px 12px;display:flex;justify-content:space-between;align-items:center}
+.missing-photo-placeholder{background:var(--surface);height:100px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.missing-info{padding:10px 12px}
+.missing-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--text)}
+.missing-detail{font-size:10px;color:var(--muted);margin-top:2px}
+.wa-btn{margin:8px 12px 12px;background:#128C7E;color:#fff;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;justify-content:center}
+
+/* divider between features */
+.feat-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);max-width:1180px;margin:0 auto}
+
+/* CTA */
+.cta{text-align:center;padding:100px 5%;position:relative}
+.cta-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(26,92,255,0.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,6vw,70px);color:var(--text);margin-bottom:14px}
+.cta h2 em{font-style:normal;color:var(--blue2)}
+.cta p{color:var(--sub);font-size:17px;max-width:480px;margin:0 auto 36px;line-height:1.65}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+.site-footer{border-top:1px solid var(--border);padding:52px 5% 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;max-width:220px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted);font-size:12px}
+.footer-disclaimer{color:var(--faint);font-size:11px;max-width:560px;text-align:right;line-height:1.5}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.feat-grid{grid-template-columns:1fr}.feat-grid.flip{direction:ltr}.site-footer{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.site-footer{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html" class="active">Features</a></li>
+    <li><a href="enterprise.html">Enterprise</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="data-sources.html">Data Sources</a></li>
+    <li><a href="about-us.html">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="about-us.html#contact" class="btn btn-ghost">Contact</a>
+    <a href="pricing.html" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="page-tag">Platform Features</div>
+  <h1>Everything Inside<br><em>SafeStateNG</em></h1>
+  <p class="lead">Six core features — from real-time incident tracking to local route safety — all built specifically for the Nigerian security context.</p>
+</div>
+
+<!-- STICKY FEATURE NAV -->
+<div class="feat-nav">
+  <a href="#incident-feed" class="active">📋 Incident Feed</a>
+  <a href="#route-checker">🛣️ Route Checker</a>
+  <a href="#proximity-alerts">🔔 Proximity Alerts</a>
+  <a href="#missing-persons">👤 Missing Persons</a>
+  <a href="#news-headlines">📰 Headlines</a>
+  <a href="#insights">📊 Insights</a>
+</div>
+
+<!-- ── FEATURE 1: INCIDENT FEED ── -->
+<div id="incident-feed" class="feat reveal">
+  <div class="feat-grid">
+    <div class="feat-text">
+      <div class="tag" style="color:#ef4444;--tag-color:#ef4444"><span style="display:block;width:18px;height:2px;background:#ef4444"></span>Live Incident Feed</div>
+      <h2>Every Incident.<br>Every State.<br>Right Now.</h2>
+      <p>The core of SafeStateNG. A continuously updated feed of security incidents across all 36 states and the FCT — filtered, searchable, and colour-coded by severity and status.</p>
+      <p>Each incident card shows the type, location, timestamp, confidence level, casualty count, and verification status. Expand any card to see the full update timeline as a situation develops.</p>
+      <ul class="bullet-list">
+        <li>7 incident categories: kidnapping, armed robbery, banditry, terrorism, fire, traffic, and police checkpoints</li>
+        <li>Live status tracking — Ongoing, Developing, or Resolved — updated in real time</li>
+        <li>Filter by state, incident type, status, or keyword search</li>
+        <li>Confidence ratings on every report: Low, Medium, or High</li>
+        <li>One-tap WhatsApp share for each incident alert</li>
+        <li>Update timeline on expanded cards showing how situations evolve</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge free-badge">✓ Free</span>
+        <span style="color:var(--muted);font-size:13px;display:flex;align-items:center">Available to all users</span>
+      </div>
+    </div>
+
+    <!-- Incident feed mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Incidents · All States</span>
+        <div class="live-dot"><div class="pulse"></div>LIVE</div>
+      </div>
+      <!-- filters -->
+      <div style="display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap">
+        <div style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);border-radius:16px;padding:3px 10px;font-size:9px;font-weight:700;color:#60a5fa">All States ▾</div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:3px 10px;font-size:9px;color:var(--muted)">All Types ▾</div>
+        <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:16px;padding:3px 10px;font-size:9px;font-weight:700;color:#ef4444">● Ongoing</div>
+      </div>
+      <!-- incidents -->
+      <div class="inc-row">
+        <div class="inc-icon" style="background:rgba(239,68,68,0.12)">🔴</div>
+        <div style="flex:1">
+          <div class="inc-type">Kidnapping · <span style="color:#60a5fa">Kaduna</span></div>
+          <div class="inc-loc">Birnin Gwari Road · 4h ago</div>
+        </div>
+        <div style="background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700">Ongoing</div>
+      </div>
+      <div class="inc-row">
+        <div class="inc-icon" style="background:rgba(249,115,22,0.12)">🟠</div>
+        <div style="flex:1">
+          <div class="inc-type">Armed Robbery · <span style="color:#60a5fa">Rivers</span></div>
+          <div class="inc-loc">Rumuola Road · 8h ago</div>
+        </div>
+        <div style="background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700">Developing</div>
+      </div>
+      <div class="inc-row">
+        <div class="inc-icon" style="background:rgba(234,179,8,0.12)">🟡</div>
+        <div style="flex:1">
+          <div class="inc-type">Banditry · <span style="color:#60a5fa">Zamfara</span></div>
+          <div class="inc-loc">Gummi-Birnin Kebbi · 1d ago</div>
+        </div>
+        <div style="background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700">Ongoing</div>
+      </div>
+      <div class="inc-row" style="border-color:rgba(16,185,129,0.2)">
+        <div class="inc-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+        <div style="flex:1">
+          <div class="inc-type">Fire Incident · <span style="color:#60a5fa">Lagos</span></div>
+          <div class="inc-loc">Apapa Warehouse · 2d ago</div>
+        </div>
+        <div style="background:rgba(16,185,129,0.12);color:#10b981;border:1px solid rgba(16,185,129,0.25);border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700">Resolved</div>
+      </div>
+      <!-- expanded timeline -->
+      <div style="margin:0 12px 12px;background:rgba(26,92,255,0.05);border:1px solid rgba(26,92,255,0.15);border-radius:9px;padding:10px 12px">
+        <div style="font-size:10px;font-weight:700;color:#60a5fa;margin-bottom:8px">Update Timeline</div>
+        <div style="border-left:2px solid var(--border2);padding-left:10px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:9px;color:var(--muted)"><span style="color:var(--faint)">4h ago —</span> Security forces deployed. Search ongoing.</div>
+          <div style="font-size:9px;color:var(--muted)"><span style="color:var(--faint)">6h ago —</span> Incident first reported. 8 victims confirmed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feat-divider"></div>
+
+<!-- ── FEATURE 2: ROUTE CHECKER ── -->
+<div id="route-checker" class="feat reveal">
+  <div class="feat-grid flip">
+    <div class="feat-text">
+      <div class="tag" style="color:#3b82f6"><span style="display:block;width:18px;height:2px;background:#3b82f6"></span>Route Safety Checker</div>
+      <h2>Know What's<br>on the Road<br>Before You Go.</h2>
+      <p>Enter your origin and destination — not just by state, but by city, LGA, or any specific area — and SafeStateNG maps the risk level of every state you'll pass through.</p>
+      <p>The route engine uses live incident data. Resolved incidents are automatically excluded. High-severity events on your route immediately surface in your verdict.</p>
+      <ul class="bullet-list">
+        <li>City-level inputs — choose from dropdown or type any area</li>
+        <li>Local routes within a single state are fully supported</li>
+        <li>State-by-state breakdown with active incidents listed per stop</li>
+        <li>Verdict levels: Safe · Moderate · Caution · Avoid</li>
+        <li>WhatsApp-shareable route report for your contacts</li>
+        <li>6 travel safety tips tailored to the route conditions</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge pro-badge">⭐ Pro Feature</span>
+        <a href="pricing.html" style="color:var(--blue2);font-size:13px;text-decoration:underline;display:flex;align-items:center">Unlock with Pro →</a>
+      </div>
+    </div>
+
+    <!-- Route checker mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Route Safety Checker</span>
+        <span style="margin-left:auto;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#f59e0b;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px">PRO</span>
+      </div>
+      <div class="route-input">
+        <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">📍 Origin</div>
+        <div class="route-field"><span style="font-size:10px;color:var(--muted)">State:</span><span style="font-size:11px;color:var(--text);margin-left:4px">Lagos</span></div>
+        <div class="route-field"><span style="font-size:10px;color:var(--muted)">City:</span><span style="font-size:11px;color:var(--text);margin-left:4px">Ikeja</span></div>
+        <div class="route-arrow">↓</div>
+        <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">🏁 Destination</div>
+        <div class="route-field"><span style="font-size:10px;color:var(--muted)">State:</span><span style="font-size:11px;color:var(--text);margin-left:4px">Kaduna</span></div>
+        <div class="route-field"><span style="font-size:10px;color:var(--muted)">City:</span><span style="font-size:11px;color:var(--text);margin-left:4px">Barnawa</span></div>
+        <div style="background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;border-radius:7px;padding:8px;text-align:center;font-size:11px;font-weight:700;margin-top:8px">Check Route →</div>
+      </div>
+      <div class="route-result">
+        <div class="route-verdict" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#f59e0b">⚠ CAUTION — High-Risk Zone on Route</div>
+        <div style="font-size:9px;color:var(--muted);margin-bottom:7px;padding:0 2px">5 states · 1 high-risk zone · Ikeja, Lagos → Barnawa, Kaduna</div>
+        <div class="route-state"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;flex-shrink:0"></span><span style="font-size:11px;font-weight:600;flex:1">Lagos</span><span style="font-size:9px;color:#10b981;font-weight:700">Safe</span></div>
+        <div class="route-state"><span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0"></span><span style="font-size:11px;font-weight:600;flex:1">Ogun</span><span style="font-size:9px;color:#f59e0b;font-weight:700">Moderate · 1 incident</span></div>
+        <div class="route-state" style="border-color:rgba(239,68,68,0.3)"><span style="width:7px;height:7px;border-radius:50%;background:#ef4444;flex-shrink:0"></span><span style="font-size:11px;font-weight:600;flex:1">Kaduna</span><span style="font-size:9px;color:#ef4444;font-weight:700">High Risk · 2 incidents</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feat-divider"></div>
+
+<!-- ── FEATURE 3: PROXIMITY ALERTS ── -->
+<div id="proximity-alerts" class="feat reveal">
+  <div class="feat-grid">
+    <div class="feat-text">
+      <div class="tag" style="color:#f59e0b"><span style="display:block;width:18px;height:2px;background:#f59e0b"></span>Proximity Alerts</div>
+      <h2>Your Home Area.<br>Monitored<br>Continuously.</h2>
+      <p>Set your home state and LGA in Settings once. SafeStateNG monitors for any new incident in that area and notifies you immediately — before it hits the news.</p>
+      <p>The bell icon in the top bar shows your unread alert count. Alerts are separated into "In Your Area" and "Other Alerts" for fast triage.</p>
+      <ul class="bullet-list">
+        <li>Set home state and LGA — no GPS tracking required</li>
+        <li>Instant notification when a new incident is reported nearby</li>
+        <li>Nearby alerts highlighted in red for immediate visibility</li>
+        <li>Dismiss individual alerts or clear all at once</li>
+        <li>Works alongside the risk map to show home state context</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge pro-badge">⭐ Pro Feature</span>
+      </div>
+    </div>
+
+    <!-- Alerts mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Proximity Alerts</span>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:5px">
+          <span style="background:#dc2626;color:#fff;border-radius:10px;padding:1px 6px;font-size:9px;font-weight:800">3</span>
+          <span style="font-size:13px">🔔</span>
+        </div>
+      </div>
+      <div style="padding:10px 12px">
+        <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:8px 11px;display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span style="font-size:12px">📍</span>
+          <span style="font-size:10px;color:var(--sub)">Monitoring: <strong style="color:var(--text)">Ikeja, Lagos</strong></span>
+        </div>
+        <div style="font-size:9px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">⚠ In Your Area</div>
+        <!-- nearby alert -->
+        <div style="display:flex;gap:9px;padding:10px 11px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);border-radius:9px;margin-bottom:7px">
+          <span style="font-size:16px;flex-shrink:0">🔴</span>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">
+              <span style="font-size:11px;font-weight:700;color:var(--text)">Armed Robbery</span>
+              <span style="background:rgba(239,68,68,0.15);color:#ef4444;border-radius:10px;padding:1px 6px;font-size:8px;font-weight:800">NEARBY</span>
+            </div>
+            <div style="font-size:9px;color:var(--muted)">Lagos · Allen Avenue · 12m ago</div>
+          </div>
+          <span style="color:var(--faint);font-size:14px;cursor:pointer">×</span>
+        </div>
+        <div style="font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 7px">Other Alerts</div>
+        <!-- other alerts -->
+        <div style="display:flex;gap:9px;padding:9px 11px;background:var(--panel);border:1px solid var(--border);border-radius:9px;margin-bottom:6px">
+          <span style="font-size:14px;flex-shrink:0">🟡</span>
+          <div style="flex:1">
+            <span style="font-size:11px;font-weight:700;color:var(--text)">Banditry</span>
+            <div style="font-size:9px;color:var(--muted)">Zamfara · 2h ago</div>
+          </div>
+          <span style="color:var(--faint);font-size:14px;cursor:pointer">×</span>
+        </div>
+        <div style="display:flex;gap:9px;padding:9px 11px;background:var(--panel);border:1px solid var(--border);border-radius:9px">
+          <span style="font-size:14px;flex-shrink:0">🟠</span>
+          <div style="flex:1">
+            <span style="font-size:11px;font-weight:700;color:var(--text)">Kidnapping</span>
+            <div style="font-size:9px;color:var(--muted)">Kaduna · 4h ago</div>
+          </div>
+          <span style="color:var(--faint);font-size:14px;cursor:pointer">×</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feat-divider"></div>
+
+<!-- ── FEATURE 4: MISSING PERSONS ── -->
+<div id="missing-persons" class="feat reveal">
+  <div class="feat-grid flip">
+    <div class="feat-text">
+      <div class="tag" style="color:#ef4444"><span style="display:block;width:18px;height:2px;background:#ef4444"></span>Missing Persons Registry</div>
+      <h2>Report. Share.<br>Find.</h2>
+      <p>Every missing person case is a community emergency. SafeStateNG lets anyone submit a missing person notice with photo, description, and contact details — and share it across WhatsApp in one tap.</p>
+      <p>Cases show how many days the person has been missing, a photo or placeholder, physical description, last known location, and a direct call button to the contact number.</p>
+      <ul class="bullet-list">
+        <li>Photo upload for instant visual identification</li>
+        <li>"Days missing" counter on every active case</li>
+        <li>Direct call button — tap to call the contact immediately</li>
+        <li>WhatsApp share card formatted for maximum spread</li>
+        <li>Submit new cases directly from within the app</li>
+        <li>Cases remain active until manually resolved</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge free-badge">✓ Free</span>
+        <span style="color:var(--muted);font-size:13px;display:flex;align-items:center">Available to all users</span>
+      </div>
+    </div>
+
+    <!-- Missing persons mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Missing Persons · 2 Active</span>
+      </div>
+      <div style="padding:10px 12px 4px">
+        <div style="background:linear-gradient(135deg,#dc2626,#b91c1c);border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:7px;margin-bottom:10px;cursor:pointer">
+          <span style="font-size:12px">+</span>
+          <span style="font-size:11px;font-weight:700;color:#fff">Report Missing Person</span>
+        </div>
+      </div>
+      <div class="missing-card">
+        <div class="missing-header">
+          <span style="color:#fca5a5;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em">⚠ Missing</span>
+          <span style="color:#fca5a5;font-size:9px;background:rgba(0,0,0,0.3);padding:1px 6px;border-radius:10px">17 days</span>
+        </div>
+        <div class="missing-photo-placeholder">👤</div>
+        <div class="missing-info">
+          <div class="missing-name">Amara Okonkwo</div>
+          <div class="missing-detail">28 yrs · Female · Last seen: Ikeja, Lagos</div>
+          <div style="font-size:9px;color:var(--faint);margin-top:4px">Blue dress, 5ft 6in, short natural hair</div>
+        </div>
+        <div class="wa-btn">💬 Share on WhatsApp</div>
+        <div style="margin:0 12px 10px;background:#dc2626;border-radius:7px;padding:7px 12px;display:flex;align-items:center;gap:6px;justify-content:center">
+          <span style="font-size:11px">📞</span>
+          <span style="font-size:11px;font-weight:700;color:#fff">08012345678</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feat-divider"></div>
+
+<!-- ── FEATURE 5: NEWS HEADLINES ── -->
+<div id="news-headlines" class="feat reveal">
+  <div class="feat-grid">
+    <div class="feat-text">
+      <div class="tag" style="color:#06b6d4"><span style="display:block;width:18px;height:2px;background:#06b6d4"></span>Nigerian Headlines Feed</div>
+      <h2>Nigeria's Security<br>News. All in<br>One Place.</h2>
+      <p>Stop checking 8 different news apps. SafeStateNG aggregates the top security, crime, politics, and economy headlines from Nigeria's most trusted news sources into a single, filtered feed.</p>
+      <p>Filter by source — Punch, Vanguard, Channels TV, Premium Times and more — or by category. Every headline links directly to the original article. No paywalls, no ads.</p>
+      <ul class="bullet-list">
+        <li>11 verified Nigerian news sources aggregated in real time</li>
+        <li>Filter by source and category simultaneously</li>
+        <li>Full-text search across all headlines and summaries</li>
+        <li>Security summary stats card updated daily</li>
+        <li>Direct links to original articles on source websites</li>
+        <li>One-tap refresh for latest headlines</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge free-badge">✓ Free</span>
+      </div>
+    </div>
+
+    <!-- News mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Nigerian Headlines</span>
+        <div class="live-dot" style="margin-left:auto"><div class="pulse"></div>LIVE</div>
+      </div>
+      <!-- stats card -->
+      <div style="margin:10px 12px;background:linear-gradient(135deg,#0f1724,#162035);border:1px solid var(--border2);border-radius:10px;padding:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:11px;font-weight:700;color:var(--text)">Security Summary</span>
+          <span style="font-size:9px;color:var(--muted)">9 Mar 2026</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:#ef4444">8↑</div><div style="font-size:8px;color:rgba(241,245,249,0.4);margin-top:2px">Security</div></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:#10b981">4↓</div><div style="font-size:8px;color:rgba(241,245,249,0.4);margin-top:2px">Crime</div></div>
+          <div><div style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:#f59e0b">18→</div><div style="font-size:8px;color:rgba(241,245,249,0.4);margin-top:2px">Today</div></div>
+        </div>
+      </div>
+      <!-- source pills -->
+      <div class="news-source-bar">
+        <div class="src-pill" style="background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.3);color:#ef4444">P Punch</div>
+        <div class="src-pill" style="background:var(--panel);border:1px solid var(--border);color:var(--muted)">V Vanguard</div>
+        <div class="src-pill" style="background:var(--panel);border:1px solid var(--border);color:var(--muted)">C Channels</div>
+        <div class="src-pill" style="background:var(--panel);border:1px solid var(--border);color:var(--muted)">PT Premium</div>
+      </div>
+      <!-- headlines -->
+      <div class="news-card">
+        <div class="news-src-row">
+          <div class="news-abbr" style="background:#dc2626">P</div>
+          <div style="flex:1"><div style="font-size:10px;font-weight:700;color:var(--text)">Punch</div><div style="font-size:9px;color:var(--muted)">punchng.com</div></div>
+          <span style="background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.25);border-radius:5px;padding:2px 6px;font-size:8px;font-weight:700">Security</span>
+          <span style="color:var(--faint);font-size:9px;margin-left:6px">25m</span>
+        </div>
+        <div class="news-headline">Gunmen abduct 12 passengers on Kaduna-Abuja expressway</div>
+        <div class="news-summary">Armed men waylaid a commercial bus. Military and police launched a rescue operation.</div>
+      </div>
+      <div class="news-card" style="margin-top:-2px">
+        <div class="news-src-row">
+          <div class="news-abbr" style="background:#2563eb">C</div>
+          <div style="flex:1"><div style="font-size:10px;font-weight:700;color:var(--text)">Channels TV</div><div style="font-size:9px;color:var(--muted)">channelstv.com</div></div>
+          <span style="background:rgba(139,92,246,0.12);color:#8b5cf6;border:1px solid rgba(139,92,246,0.25);border-radius:5px;padding:2px 6px;font-size:8px;font-weight:700">Politics</span>
+          <span style="color:var(--faint);font-size:9px;margin-left:6px">1h</span>
+        </div>
+        <div class="news-headline">Senate debates state police bill amid security concerns</div>
+        <div class="news-summary">Senators presented arguments for and against creation of state police.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feat-divider"></div>
+
+<!-- ── FEATURE 6: INSIGHTS ── -->
+<div id="insights" class="feat reveal">
+  <div class="feat-grid flip">
+    <div class="feat-text">
+      <div class="tag" style="color:#10b981"><span style="display:block;width:18px;height:2px;background:#10b981"></span>Analytics & Insights</div>
+      <h2>See the Patterns<br>Others Miss.</h2>
+      <p>The Insights tab transforms raw incident data into visual intelligence — showing you which states are trending, which incident types are rising, and how resolution rates are changing over time.</p>
+      <p>For enterprise users, this data is exportable via CSV and available via API for integration into your own risk management tools.</p>
+      <ul class="bullet-list">
+        <li>Incident breakdown by type, state, and time period</li>
+        <li>Resolution rate tracking — see how quickly incidents close</li>
+        <li>Most affected states ranked with clickable drill-down</li>
+        <li>Ongoing vs Developing vs Resolved split at a glance</li>
+        <li>Weekly security digest available for Pro users</li>
+        <li>API access and CSV exports for Enterprise</li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge free-badge">✓ Basic — Free</span>
+        <span class="badge pro-badge">⭐ Full Export — Pro</span>
+      </div>
+    </div>
+
+    <!-- Insights mockup -->
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#f59e0b"></div>
+        <div class="dot" style="background:#10b981"></div>
+        <span class="mockup-title">Analytics & Insights</span>
+      </div>
+      <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+        <!-- by type -->
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:10px">By Incident Type</div>
+          {%[['Kidnapping','#ef4444',55],['Armed Robbery','#f97316',38],['Banditry','#eab308',62],['Terrorism','#dc2626',18],['Traffic','#3b82f6',72]].map(([l,c,p])=>`
+          <div style="margin-bottom:7px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:9px;color:var(--sub)">${l}</span><span style="font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace">${p}%</span></div>
+            <div style="background:var(--surface);border-radius:3px;height:5px;overflow:hidden"><div style="width:${p}%;height:100%;background:${c};border-radius:3px"></div></div>
+          </div>`).join('')}%}
+          <div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:9px;color:var(--sub)">Kidnapping</span><span style="font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace">55%</span></div><div style="background:var(--surface);border-radius:3px;height:5px;overflow:hidden"><div style="width:55%;height:100%;background:#ef4444;border-radius:3px"></div></div></div>
+          <div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:9px;color:var(--sub)">Banditry</span><span style="font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace">62%</span></div><div style="background:var(--surface);border-radius:3px;height:5px;overflow:hidden"><div style="width:62%;height:100%;background:#eab308;border-radius:3px"></div></div></div>
+          <div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:9px;color:var(--sub)">Armed Robbery</span><span style="font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace">38%</span></div><div style="background:var(--surface);border-radius:3px;height:5px;overflow:hidden"><div style="width:38%;height:100%;background:#f97316;border-radius:3px"></div></div></div>
+        </div>
+        <!-- resolution -->
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px;display:flex;align-items:center;gap:16px">
+          <div style="text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;color:#10b981">67%</div>
+            <div style="font-size:9px;color:var(--muted);margin-top:2px">Resolution Rate</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;justify-content:space-between;font-size:9px"><span style="color:var(--sub)">Resolved</span><span style="color:#10b981;font-weight:700">67%</span></div>
+            <div style="background:var(--surface);border-radius:3px;height:5px"><div style="width:67%;height:100%;background:#10b981;border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px"><span style="color:var(--sub)">Ongoing</span><span style="color:#ef4444;font-weight:700">22%</span></div>
+            <div style="background:var(--surface);border-radius:3px;height:5px"><div style="width:22%;height:100%;background:#ef4444;border-radius:3px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta reveal">
+  <div class="cta-glow"></div>
+  <h2>Ready to Use<br><em>SafeStateNG?</em></h2>
+  <p>Free for individuals. Powerful for organisations. Built for Nigeria.</p>
+  <div class="cta-btns">
+    <a href="pricing.html" class="btn btn-primary btn-lg">See Pricing →</a>
+    <a href="enterprise.html" class="btn btn-amber btn-lg">Enterprise Solutions</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a class="nav-logo" href="index.html" style="display:inline-flex;margin-bottom:4px">
+      <div class="nav-logo-icon" style="width:34px;height:34px;font-size:18px">🛡️</div>
+      <span class="nav-logo-text" style="font-size:20px;margin-left:10px">SafeStateNG</span>
+    </a>
+    <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Product</h4>
+    <ul>
+      <li><a href="features.html#incident-feed">Incident Feed</a></li>
+      <li><a href="features.html#route-checker">Route Checker</a></li>
+      <li><a href="features.html#missing-persons">Missing Persons</a></li>
+      <li><a href="features.html#news-headlines">News Headlines</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Enterprise</h4>
+    <ul>
+      <li><a href="enterprise.html#api-access">API Access</a></li>
+      <li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li>
+      <li><a href="enterprise.html#data-exports">Data Exports</a></li>
+      <li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li>
+      <li><a href="enterprise.html#contact-sales">Contact Sales</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="about-us.html">About</a></li>
+      <li><a href="about-us.html#verify">How We Verify</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Use</a></li>
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+      <li><a href="about-us.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <p class="footer-disclaimer">Not affiliated with the Nigerian Police Force, military, or any government agency. Information may be unverified. In an emergency, call 112.</p>
+</div>
+
+<script>
+const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Active feat nav
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.feat-nav a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+});
+</script>
+</body>
+</html>

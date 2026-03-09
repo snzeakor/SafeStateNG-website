@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — SafeStateNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(2,8,16,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,92,255,0.12)}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#1a5cff,#0a38b0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(26,92,255,0.4)}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s;border:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--sub);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--blue2)}
+.btn-primary{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.32)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(26,92,255,0.52);transform:translateY(-1px)}
+.btn-amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;font-weight:700;box-shadow:0 4px 20px rgba(245,158,11,0.28)}
+.btn-amber:hover{box-shadow:0 6px 30px rgba(245,158,11,0.48);transform:translateY(-1px)}
+.btn-lg{padding:14px 30px;font-size:15px;border-radius:10px}
+
+/* Hero */
+.hero{padding:140px 5% 70px;text-align:center;max-width:760px;margin:0 auto}
+.page-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+.page-tag::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(52px,7vw,88px);line-height:.93;letter-spacing:-.01em;color:var(--text);margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#1a5cff,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .lead{font-size:17px;color:var(--sub);max-width:500px;margin:0 auto;line-height:1.7}
+
+/* Billing toggle */
+.billing-toggle{display:flex;align-items:center;justify-content:center;gap:12px;margin:36px 0}
+.toggle-label{font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;transition:color .2s}
+.toggle-label.active{color:var(--text)}
+.toggle-track{width:48px;height:26px;border-radius:13px;background:var(--panel);border:1px solid var(--border2);position:relative;cursor:pointer;transition:background .2s}
+.toggle-track.on{background:var(--blue)}
+.toggle-thumb{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,0.4)}
+.toggle-track.on .toggle-thumb{transform:translateX(22px)}
+.save-badge{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:var(--green);font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px}
+
+/* Pricing cards */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:0 auto;padding:0 5% 80px}
+.plan{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:32px;position:relative;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s}
+.plan:hover{border-color:var(--border2)}
+.plan.featured{border-color:rgba(26,92,255,0.5);box-shadow:0 0 60px rgba(26,92,255,0.12),inset 0 0 60px rgba(26,92,255,0.03)}
+.plan.enterprise-plan{border-color:rgba(245,158,11,0.35);box-shadow:0 0 40px rgba(245,158,11,0.07)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--text);margin-bottom:6px}
+.plan-desc{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:24px;min-height:40px}
+.plan-price{margin-bottom:28px}
+.price-amount{font-family:'IBM Plex Mono',monospace;font-size:48px;font-weight:600;color:var(--text);line-height:1}
+.price-amount span{font-size:22px;vertical-align:top;margin-top:6px;display:inline-block;color:var(--sub)}
+.price-period{color:var(--muted);font-size:13px;margin-top:4px}
+.price-annual{font-size:12px;color:var(--green);margin-top:3px;font-family:'IBM Plex Mono',monospace;min-height:18px}
+.plan-cta{display:block;text-align:center;padding:13px;border-radius:11px;font-weight:700;font-size:14px;text-decoration:none;transition:all .2s;margin-bottom:28px}
+.cta-free{background:var(--surface);border:1px solid var(--border2);color:var(--text)}
+.cta-free:hover{border-color:var(--blue2);background:rgba(26,92,255,0.06)}
+.cta-pro{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.35)}
+.cta-pro:hover{box-shadow:0 6px 30px rgba(26,92,255,0.55);transform:translateY(-1px)}
+.cta-ent{background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;box-shadow:0 4px 20px rgba(245,158,11,0.28)}
+.cta-ent:hover{box-shadow:0 6px 30px rgba(245,158,11,0.48);transform:translateY(-1px)}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan-features li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--sub);line-height:1.5}
+.plan-features li .check{flex-shrink:0;margin-top:1px;font-size:13px}
+.plan-features .divider-row{height:1px;background:var(--border);margin:6px 0}
+.plan-features li.heading{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* Feature comparison table */
+.compare-section{max-width:1080px;margin:0 auto;padding:0 5% 100px}
+.compare-section h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:var(--text);margin-bottom:8px;text-align:center}
+.compare-section .sub{color:var(--sub);text-align:center;margin-bottom:40px;font-size:15px}
+.compare-table{width:100%;border-collapse:collapse}
+.compare-table th{padding:12px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--border)}
+.compare-table th:first-child{text-align:left;color:var(--muted)}
+.compare-table th:not(:first-child){text-align:center;width:140px}
+.th-free{color:var(--sub)}
+.th-pro{color:var(--blue2)}
+.th-ent{color:var(--amber)}
+.compare-table .group-row td{padding:20px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--border)}
+.compare-table .feat-row td{padding:11px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--sub);vertical-align:middle}
+.compare-table .feat-row td:first-child{color:var(--text)}
+.compare-table .feat-row td:not(:first-child){text-align:center}
+.compare-table .feat-row:last-child td{border-bottom:none}
+.tick{color:var(--green);font-size:16px;font-weight:700}
+.cross{color:var(--faint);font-size:18px}
+.partial{color:var(--amber);font-size:12px;font-weight:600}
+
+/* FAQ */
+.faq{max-width:720px;margin:0 auto;padding:0 5% 100px}
+.faq h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:var(--text);margin-bottom:36px;text-align:center}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:600;text-align:left;padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .2s}
+.faq-q:hover{color:var(--blue2)}
+.faq-arrow{color:var(--muted);font-size:18px;flex-shrink:0;transition:transform .25s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-a p{color:var(--sub);font-size:14px;line-height:1.75;padding-bottom:20px}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+.faq-item.open .faq-a{max-height:300px}
+
+/* Paystack note */
+.payment-note{max-width:700px;margin:0 auto 80px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 28px;display:flex;gap:16px;align-items:flex-start}
+.payment-note p{color:var(--sub);font-size:13px;line-height:1.7;margin:0}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--border);padding:52px 5% 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;max-width:220px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted);font-size:12px}
+.footer-disclaimer{color:var(--faint);font-size:11px;max-width:560px;text-align:right;line-height:1.5}
+@media(max-width:900px){.nav-links{display:none}.pricing-grid{grid-template-columns:1fr}.compare-table{font-size:12px}.site-footer{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.site-footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">🛡️</div>
+    <div><span class="nav-logo-text">SafeStateNG</span><span class="nav-logo-sub">Security Intelligence</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="enterprise.html">Enterprise</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="data-sources.html">Data Sources</a></li>
+    <li><a href="about-us.html">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="about-us.html#contact" class="btn btn-ghost">Contact</a>
+    <a href="#plans" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="page-tag">Pricing</div>
+  <h1>Simple,<br><em>Transparent</em><br>Pricing.</h1>
+  <p class="lead">Start free. Upgrade when you need more. No hidden fees, no long contracts for individuals.</p>
+</div>
+
+<!-- Billing toggle -->
+<div class="billing-toggle">
+  <span class="toggle-label active" id="monthly-label">Monthly</span>
+  <div class="toggle-track" id="billing-toggle" onclick="toggleBilling()">
+    <div class="toggle-thumb"></div>
+  </div>
+  <span class="toggle-label" id="annual-label">Annual</span>
+  <span class="save-badge">Save 17%</span>
+</div>
+
+<!-- Pricing cards -->
+<div class="pricing-grid reveal" id="plans">
+
+  <!-- Free -->
+  <div class="plan">
+    <div class="plan-name">Free</div>
+    <div class="plan-desc">For individuals who want to stay informed about their local security environment.</div>
+    <div class="plan-price">
+      <div class="price-amount"><span>₦</span>0</div>
+      <div class="price-period">Forever free</div>
+      <div class="price-annual">&nbsp;</div>
+    </div>
+    <a href="#" class="plan-cta cta-free">Get Started Free</a>
+    <ul class="plan-features">
+      <li class="heading">Included</li>
+      <li><span class="check">✓</span>Live incident feed — all 36 states</li>
+      <li><span class="check">✓</span>Missing persons registry</li>
+      <li><span class="check">✓</span>Nigerian news headlines feed</li>
+      <li><span class="check">✓</span>Basic incident filters (state, type)</li>
+      <li><span class="check">✓</span>WhatsApp share on all alerts</li>
+      <li><span class="check">✓</span>Basic insights overview</li>
+      <li class="divider-row"><td></td></li>
+      <li class="heading">Not included</li>
+      <li><span class="cross">–</span><span style="color:var(--faint)">Route Safety Checker</span></li>
+      <li><span class="cross">–</span><span style="color:var(--faint)">Proximity alerts</span></li>
+      <li><span class="cross">–</span><span style="color:var(--faint)">Full analytics &amp; exports</span></li>
+    </ul>
+  </div>
+
+  <!-- Pro -->
+  <div class="plan featured">
+    <div class="plan-badge">Most Popular</div>
+    <div class="plan-name">Pro</div>
+    <div class="plan-desc">For individuals and families who need real-time alerts and travel safety tools.</div>
+    <div class="plan-price">
+      <div class="price-amount" id="pro-price"><span>₦</span>3,500</div>
+      <div class="price-period" id="pro-period">per month</div>
+      <div class="price-annual" id="pro-annual">&nbsp;</div>
+    </div>
+    <a href="#" class="plan-cta cta-pro">Start Pro — 7 Days Free</a>
+    <ul class="plan-features">
+      <li class="heading">Everything in Free, plus</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Route Safety Checker with city inputs</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Proximity alerts for your home LGA</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Full analytics &amp; incident breakdown</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Missing persons Pro share card</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>WhatsApp route safety report</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Weekly security digest email</li>
+      <li><span class="check" style="color:#3b82f6">✓</span>Priority support</li>
+    </ul>
+  </div>
+
+  <!-- Enterprise -->
+  <div class="plan enterprise-plan">
+    <div class="plan-name" style="color:var(--amber)">Enterprise</div>
+    <div class="plan-desc">For organisations that need multi-seat access, API integration, and formal SLAs.</div>
+    <div class="plan-price">
+      <div class="price-amount" style="font-size:34px;line-height:1.1;color:var(--amber);margin-top:8px">From ₦50k<br><span style="font-size:16px;color:var(--muted)">/ month</span></div>
+      <div class="price-period">&nbsp;</div>
+      <div class="price-annual">&nbsp;</div>
+    </div>
+    <a href="enterprise.html#contact-sales" class="plan-cta cta-ent">Talk to Sales →</a>
+    <ul class="plan-features">
+      <li class="heading">Everything in Pro, plus</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>Multi-seat team access (up to 50)</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>RESTful API with webhook support</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>CSV, JSON, GeoJSON data exports</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>Custom region monitoring setup</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>Alert acknowledgement tracking</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>Weekly PDF security briefings</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>99.9% uptime SLA + dedicated support</li>
+      <li><span class="check" style="color:var(--amber)">✓</span>Custom onboarding &amp; training</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Comparison table -->
+<div class="compare-section reveal">
+  <h2>Compare Plans</h2>
+  <p class="sub">Every feature, side by side.</p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="th-free">Free</th>
+        <th class="th-pro">Pro</th>
+        <th class="th-ent">Enterprise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group-row"><td colspan="4">Core Features</td></tr>
+      <tr class="feat-row"><td>Live Incident Feed</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Missing Persons Registry</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Nigerian Headlines Feed</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>WhatsApp Sharing</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>State + LGA Filtering</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="group-row"><td colspan="4">Pro Features</td></tr>
+      <tr class="feat-row"><td>Route Safety Checker</td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Proximity Alerts (Home LGA)</td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Full Analytics Dashboard</td><td><span class="partial">Basic</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Weekly Security Digest</td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Priority Support</td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="group-row"><td colspan="4">Enterprise Features</td></tr>
+      <tr class="feat-row"><td>Multi-Seat Team Access</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>RESTful API + Webhooks</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Data Exports (CSV/JSON/PDF)</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Alert Acknowledgement Tracking</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Weekly PDF Briefings</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>99.9% Uptime SLA</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+      <tr class="feat-row"><td>Custom Onboarding</td><td><span class="cross">–</span></td><td><span class="cross">–</span></td><td><span class="tick">✓</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Payment note -->
+<div class="payment-note reveal">
+  <span style="font-size:28px;flex-shrink:0">💳</span>
+  <div>
+    <p><strong style="color:var(--text)">Payments processed by Paystack.</strong> We accept Naira cards, USSD, bank transfer, and mobile money. Pro subscriptions can be cancelled at any time from Settings. No lock-in for individuals. Enterprise contracts are a minimum of 3 months with monthly billing thereafter.</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq reveal">
+  <h2>Frequently Asked</h2>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can I try Pro before paying? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>Yes. New Pro accounts get a 7-day free trial with full access to all Pro features. No card required to start the trial — you'll only be asked for payment details when the 7 days are up. You can cancel before the trial ends and will never be charged.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How do I cancel my subscription? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>Go to Settings → Subscription → Cancel Plan. Your Pro access continues until the end of the current billing period. We don't offer refunds for partial months, but cancellations take effect immediately for the next billing cycle.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What does "Free forever" actually mean? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>The Free plan gives you permanent access to the incident feed, missing persons registry, and news headlines at no cost, with no time limit. We will never start charging for these features without giving at least 3 months' notice. The free tier exists because we believe basic security awareness should be accessible to all Nigerians regardless of income.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How is Enterprise pricing calculated? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>Enterprise pricing starts at ₦50,000/month and is customised based on: number of seats, states covered, API call volume, export frequency, and support tier. Contact our sales team and we'll prepare a proposal within 24 hours.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is there a discount for NGOs? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>Yes. We offer a 30% discount on Pro and Enterprise plans for registered NGOs operating in Nigeria's humanitarian sector. Email enterprise@safestateng.com with your CAC registration or equivalent proof of NGO status to apply.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can I pay in USD or GBP? <span class="faq-arrow">+</span></button>
+    <div class="faq-a"><p>Payments are processed in Nigerian Naira via Paystack. International card payments (Visa/Mastercard) are accepted and will be converted by your bank at the prevailing rate. For Enterprise contracts, we can accommodate USD invoicing on request.</p></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a class="nav-logo" href="index.html" style="display:inline-flex;margin-bottom:4px">
+      <div class="nav-logo-icon" style="width:34px;height:34px;font-size:18px">🛡️</div>
+      <span class="nav-logo-text" style="font-size:20px;margin-left:10px">SafeStateNG</span>
+    </a>
+    <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
+  </div>
+  <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html#incident-feed">Incident Feed</a></li><li><a href="features.html#route-checker">Route Checker</a></li><li><a href="features.html#missing-persons">Missing Persons</a></li><li><a href="features.html#news-headlines">News Headlines</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+  <div class="footer-col"><h4>Enterprise</h4><ul><li><a href="enterprise.html#api-access">API Access</a></li><li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li><li><a href="enterprise.html#data-exports">Data Exports</a></li><li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li><li><a href="enterprise.html#contact-sales">Contact Sales</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="about-us.html">About</a></li><li><a href="about-us.html#verify">How We Verify</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="about-us.html#contact">Contact</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
+  <p class="footer-disclaimer">Not affiliated with the Nigerian Police Force, military, or any government agency. In an emergency, call 112.</p>
+</div>
+
+<script>
+let annual = false;
+function toggleBilling() {
+  annual = !annual;
+  document.getElementById('billing-toggle').classList.toggle('on', annual);
+  document.getElementById('monthly-label').classList.toggle('active', !annual);
+  document.getElementById('annual-label').classList.toggle('active', annual);
+  const priceEl = document.getElementById('pro-price');
+  const periodEl = document.getElementById('pro-period');
+  const annualEl = document.getElementById('pro-annual');
+  if (annual) {
+    priceEl.innerHTML = '<span>₦</span>2,917';
+    periodEl.textContent = 'per month';
+    annualEl.textContent = '₦35,000 billed annually';
+  } else {
+    priceEl.innerHTML = '<span>₦</span>3,500';
+    periodEl.textContent = 'per month';
+    annualEl.innerHTML = '&nbsp;';
+  }
+}
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
