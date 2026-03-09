@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#020810;--bg2:#050e1e;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
+:root{--bg:#020810;--surface:#0a1628;--panel:#0d1e35;--border:#122040;--border2:#1a3060;--blue:#1a5cff;--blue2:#3b82f6;--amber:#f59e0b;--red:#ef4444;--green:#10b981;--text:#f0f6ff;--sub:#94b4d4;--muted:#4a6d94;--faint:#1e3a5f}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;background-image:linear-gradient(rgba(26,92,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,255,0.04) 1px,transparent 1px);background-size:60px 60px}
@@ -27,50 +27,42 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .btn-ghost:hover{color:var(--text);border-color:var(--blue2)}
 .btn-primary{background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;box-shadow:0 4px 20px rgba(26,92,255,0.32)}
 .btn-primary:hover{box-shadow:0 6px 30px rgba(26,92,255,0.52);transform:translateY(-1px)}
-.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px}
-
-/* Hero */
-.hero{padding:140px 5% 0;max-width:800px;margin:0 auto;text-align:center}
+.hero{padding:130px 5% 0;max-width:800px;margin:0 auto;text-align:center}
 .hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,6vw,80px);line-height:.93;letter-spacing:-.01em;color:var(--text);margin-bottom:14px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#1a5cff,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero .lead{font-size:17px;color:var(--sub);max-width:520px;margin:0 auto;line-height:1.7}
-
-/* Tab strip */
-.tab-strip{display:flex;justify-content:center;gap:0;margin:40px 5% 0;border-bottom:1px solid var(--border);max-width:900px;margin-left:auto;margin-right:auto}
-.tab-btn{background:none;border:none;color:var(--muted);font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:600;padding:14px 32px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap}
+.tab-strip{display:flex;justify-content:center;margin:40px auto 0;border-bottom:2px solid var(--border);max-width:860px;padding:0 5%}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:600;padding:14px 28px;margin-bottom:-2px;cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
 .tab-btn:hover{color:var(--sub)}
 .tab-btn.active{color:var(--text);border-bottom-color:var(--blue)}
-
-/* Tab panels */
-.tab-panel{display:none;max-width:860px;margin:0 auto;padding:60px 5% 100px}
+.tab-panel{display:none;max-width:860px;margin:0 auto;padding:56px 5% 100px}
 .tab-panel.active{display:block}
-
-/* ── ABOUT PANEL ── */
+/* ABOUT */
 .about-content h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:44px 0 12px}
 .about-content p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:14px}
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
 .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
 .stat-num{font-family:'IBM Plex Mono',monospace;font-size:32px;font-weight:600;line-height:1;margin-bottom:4px}
 .stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .value-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:18px 22px;margin:14px 0}
 .value-card h3{color:var(--text);font-size:15px;font-weight:700;margin-bottom:5px}
 .value-card p{color:var(--sub);font-size:13px;line-height:1.65;margin:0}
-.audience-list{list-style:none;display:flex;flex-direction:column;gap:0}
-.audience-list li{padding:9px 0 9px 20px;position:relative;border-bottom:1px solid var(--border);color:var(--sub);font-size:14px;line-height:1.6}
+.audience-list{list-style:none;display:flex;flex-direction:column}
+.audience-list li{padding:9px 0 9px 22px;position:relative;border-bottom:1px solid var(--border);color:var(--sub);font-size:14px;line-height:1.6}
 .audience-list li:last-child{border-bottom:none}
 .audience-list li::before{content:'→';position:absolute;left:0;color:var(--blue2);font-weight:700}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:36px 0}
-
-/* ── VERIFY PANEL ── */
-.pipeline{display:flex;flex-direction:column;gap:0}
-.pipe-step{display:flex;gap:18px;padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:0;position:relative}
+.sec-div{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:36px 0}
+/* VERIFY */
+.pipeline{display:flex;flex-direction:column;margin:28px 0}
+.pipe-step{display:flex;gap:18px;padding:22px;background:var(--panel);border:1px solid var(--border)}
 .pipe-step:first-child{border-radius:14px 14px 0 0}
 .pipe-step:last-child{border-radius:0 0 14px 14px}
 .pipe-step:not(:last-child){border-bottom:none}
 .step-num{width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--green);flex-shrink:0;margin-top:2px}
 .pipe-step h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:6px}
 .pipe-step p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
-.conf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.v-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:44px 0 14px}
+.conf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
 .conf-card{background:var(--surface);border-radius:12px;padding:18px;border:1px solid var(--border)}
 .conf-label{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
 .conf-card p{color:var(--sub);font-size:13px;line-height:1.6;margin:0}
@@ -81,29 +73,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .warn-box{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:20px 24px;margin:28px 0}
 .warn-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--amber);margin-bottom:8px}
 .warn-box p{color:var(--sub);font-size:14px;line-height:1.7;margin:0}
-
-/* ── CONTACT PANEL ── */
-.contact-grid{display:grid;grid-template-columns:1fr 380px;gap:52px;align-items:start}
-@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+.c-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:42px;color:var(--text);line-height:1;margin-bottom:12px}
+.c-lead{color:var(--sub);font-size:15px;line-height:1.7;margin-bottom:28px}
 .channel-list{display:flex;flex-direction:column;gap:10px}
-.channel{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-decoration:none;transition:all .22s}
+.channel{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px 18px;text-decoration:none;transition:all .22s}
 .channel:hover{border-color:var(--border2);transform:translateX(3px)}
-.ch-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ch-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .ch-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;color:var(--text);margin-bottom:2px}
 .ch-detail{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
 .ch-arrow{margin-left:auto;color:var(--faint);transition:color .2s;font-size:18px}
 .channel:hover .ch-arrow{color:var(--blue2)}
-.rt-table{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:20px}
+.rt-table{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:18px}
 .rt-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px}
 .rt-row:last-child{border-bottom:none}
-.rt-label{color:var(--sub)}
-.rt-val{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
-.emerg-box{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:12px;padding:16px 18px;margin-top:14px}
-.emerg-box h4{color:var(--red);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
+.rt-label{color:var(--sub)}.rt-val{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+.emerg-box{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:11px;padding:15px 18px;margin-top:14px}
+.emerg-box h4{color:var(--red);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;margin-bottom:5px}
 .emerg-box p{color:var(--sub);font-size:13px;line-height:1.6;margin:0}
 .form-card{background:var(--panel);border:1px solid var(--border2);border-radius:18px;padding:28px;position:sticky;top:88px}
-.form-card h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--text);margin-bottom:5px}
-.form-card .form-sub{color:var(--muted);font-size:12px;margin-bottom:22px}
+.form-card h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--text);margin-bottom:4px}
+.form-sub{color:var(--muted);font-size:12px;margin-bottom:20px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:10px 13px;color:var(--text);font-size:13px;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:border-color .2s}
@@ -111,24 +102,23 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .field input::placeholder,.field textarea::placeholder{color:var(--faint)}
 .field select option{background:var(--surface)}
 .field textarea{resize:vertical;min-height:100px}
-.submit-btn{width:100%;background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;border:none;border-radius:9px;padding:13px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:0 4px 20px rgba(26,92,255,0.3)}
+.submit-btn{width:100%;background:linear-gradient(135deg,#1a5cff,#0a38b0);color:#fff;border:none;border-radius:9px;padding:13px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(26,92,255,0.3)}
 .submit-btn:hover{box-shadow:0 6px 28px rgba(26,92,255,0.5);transform:translateY(-1px)}
 .success-msg{display:none;text-align:center;padding:20px 0}
-.success-msg .icon{font-size:48px;margin-bottom:12px}
+.success-msg .s-icon{font-size:48px;margin-bottom:12px;display:block}
 .success-msg h3{font-family:'Barlow Condensed',sans-serif;font-size:24px;color:var(--green);margin-bottom:6px}
 .success-msg p{color:var(--sub);font-size:13px}
-
-/* Footer */
+/* FOOTER */
 .site-footer{border-top:1px solid var(--border);padding:52px 5% 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px;max-width:220px}
 .footer-col h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .footer-col ul{list-style:none}.footer-col ul li{margin-bottom:9px}
-.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s;cursor:pointer}
 .footer-col ul li a:hover{color:var(--text)}
 .footer-bottom{border-top:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .footer-bottom p{color:var(--muted);font-size:12px}
 .footer-disclaimer{color:var(--faint);font-size:11px;max-width:560px;text-align:right;line-height:1.5}
-@media(max-width:900px){.nav-links{display:none}.conf-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}.site-footer{grid-template-columns:1fr 1fr}.tab-btn{padding:12px 18px;font-size:13px}}
+@media(max-width:900px){.nav-links{display:none}.stat-row{grid-template-columns:repeat(2,1fr)}.conf-grid{grid-template-columns:1fr}.contact-layout{grid-template-columns:1fr}.site-footer{grid-template-columns:1fr 1fr}.tab-btn{padding:12px 14px;font-size:13px}}
 @media(max-width:580px){.site-footer{grid-template-columns:1fr}}
 </style>
 </head>
@@ -147,7 +137,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     <li><a href="about-us.html" class="active">About</a></li>
   </ul>
   <div class="nav-cta">
-    <a href="about-us.html#contact" class="btn btn-ghost" onclick="switchTab('contact');return false;">Contact</a>
+    <button class="btn btn-ghost" id="navContactBtn">Contact</button>
     <a href="pricing.html" class="btn btn-primary">Get Started →</a>
   </div>
 </nav>
@@ -157,49 +147,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   <p class="lead">Built in Nigeria, for Nigeria — because accurate, timely security information should be available to every Nigerian.</p>
 </div>
 
-<!-- Tab strip -->
 <div class="tab-strip">
-  <button class="tab-btn active" onclick="switchTab('about')" id="tab-about">About SafeStateNG</button>
-  <button class="tab-btn" onclick="switchTab('verify')" id="tab-verify">How We Verify</button>
-  <button class="tab-btn" onclick="switchTab('contact')" id="tab-contact">Contact</button>
+  <button class="tab-btn" id="tab-about">About SafeStateNG</button>
+  <button class="tab-btn" id="tab-verify">How We Verify</button>
+  <button class="tab-btn" id="tab-contact">Contact</button>
 </div>
 
-<!-- ── ABOUT PANEL ── -->
-<div class="tab-panel active" id="panel-about">
+<!-- ABOUT -->
+<div class="tab-panel" id="panel-about">
   <div class="about-content">
-
     <h2>The Problem We're Solving</h2>
     <p>Nigeria is a country of 220 million people spread across 36 states and over 770 local government areas. Every day, incidents of kidnapping, armed robbery, banditry, and communal conflict occur — and the vast majority of people only hear about them hours or days later, through unverified WhatsApp forwards or stale news articles.</p>
     <p>For families planning travel, businesses moving goods, NGOs managing field staff, or anyone making decisions about daily movement — this is not good enough. SafeStateNG was built to change that.</p>
-
     <div class="stat-row">
       <div class="stat-card"><div class="stat-num" style="color:var(--blue2)">37</div><div class="stat-lbl">States + FCT</div></div>
       <div class="stat-card"><div class="stat-num" style="color:var(--green)">11+</div><div class="stat-lbl">Verified Sources</div></div>
       <div class="stat-card"><div class="stat-num" style="color:var(--amber)">7</div><div class="stat-lbl">Incident Types</div></div>
       <div class="stat-card"><div class="stat-num" style="color:var(--red)">24/7</div><div class="stat-lbl">Monitoring</div></div>
     </div>
-
-    <div class="divider"></div>
+    <div class="sec-div"></div>
     <h2>Our Values</h2>
-
-    <div class="value-card">
-      <h3>Accuracy Over Speed</h3>
-      <p>We would rather flag a report as unverified than publish misleading information. Every incident on SafeStateNG carries a confidence rating. We never sensationalise.</p>
-    </div>
-    <div class="value-card" style="border-left-color:var(--amber)">
-      <h3>Community-Powered</h3>
-      <p>Our data comes from user reports, verified news sources, and official agency feeds. We rely on Nigerians helping Nigerians — and we take that responsibility seriously.</p>
-    </div>
-    <div class="value-card" style="border-left-color:var(--green)">
-      <h3>No Ads. No Data Selling.</h3>
-      <p>SafeStateNG is funded entirely by Pro subscriptions and Enterprise contracts. We will never sell your location, usage patterns, or personal information to advertisers.</p>
-    </div>
-    <div class="value-card" style="border-left-color:var(--red)">
-      <h3>Not a Replacement for Emergency Services</h3>
-      <p>We are an awareness and planning tool. If you or someone you know is in immediate danger, call 112. SafeStateNG complements emergency services — it does not replace them.</p>
-    </div>
-
-    <div class="divider"></div>
+    <div class="value-card"><h3>Accuracy Over Speed</h3><p>We would rather flag a report as unverified than publish misleading information. Every incident carries a confidence rating. We never sensationalise.</p></div>
+    <div class="value-card" style="border-left-color:var(--amber)"><h3>Community-Powered</h3><p>Our data comes from user reports, verified news sources, and official agency feeds. We rely on Nigerians helping Nigerians — and we take that responsibility seriously.</p></div>
+    <div class="value-card" style="border-left-color:var(--green)"><h3>No Ads. No Data Selling.</h3><p>SafeStateNG is funded entirely by Pro subscriptions and Enterprise contracts. We will never sell your location, usage patterns, or personal information.</p></div>
+    <div class="value-card" style="border-left-color:var(--red)"><h3>Not a Replacement for Emergency Services</h3><p>We are an awareness and planning tool. If you or someone you know is in immediate danger, call 112. SafeStateNG complements emergency services — it does not replace them.</p></div>
+    <div class="sec-div"></div>
     <h2>Who We Serve</h2>
     <ul class="audience-list">
       <li>Individuals and families who want to stay informed about their local security environment</li>
@@ -211,40 +183,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
       <li>Media organisations and journalists covering Nigerian security</li>
       <li>Insurance and financial services companies requiring structured risk data</li>
     </ul>
-
-    <div class="divider"></div>
+    <div class="sec-div"></div>
     <h2>Our Long-Term Vision</h2>
-    <p>SafeStateNG's long-term vision is a Nigeria where citizens, organisations, and institutions share a common operating picture — where information flows fast enough to prevent harm, not just record it. We are building the infrastructure for that future, one verified incident at a time.</p>
-    <p>We welcome partnerships with civil society organisations, security agencies, media outlets, and technology companies who share this vision. <button onclick="switchTab('contact')" style="background:none;border:none;color:var(--blue2);font-size:15px;cursor:pointer;text-decoration:underline;font-family:'IBM Plex Sans',sans-serif">Get in touch →</button></p>
-
+    <p>SafeStateNG's long-term vision is a Nigeria where citizens, organisations, and institutions share a common operating picture — where information flows fast enough to prevent harm, not just record it.</p>
+    <p>We welcome partnerships with civil society organisations, security agencies, media outlets, and technology companies who share this vision. <button id="gotoContact" style="background:none;border:none;color:var(--blue2);font-size:15px;cursor:pointer;text-decoration:underline;padding:0;font-family:'IBM Plex Sans',sans-serif">Get in touch →</button></p>
   </div>
 </div>
 
-<!-- ── HOW WE VERIFY PANEL ── -->
+<!-- HOW WE VERIFY -->
 <div class="tab-panel" id="panel-verify">
-
-  <div style="margin-bottom:36px">
+  <div style="margin-bottom:32px">
     <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px"><span style="display:block;width:20px;height:2px;background:var(--green)"></span>Verification Process</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;color:var(--text);line-height:1;margin-bottom:12px">How Every Incident<br>Gets Verified.</h2>
+    <h2 class="v-h2" style="margin-top:0">How Every Incident Gets Verified.</h2>
     <p style="color:var(--sub);font-size:15px;line-height:1.7;max-width:560px">Trust is the foundation of every security platform. Here is exactly how we collect, assess, and rate every piece of information so you can decide how much weight to give it.</p>
   </div>
-
   <div class="pipeline">
     <div class="pipe-step"><div class="step-num">01</div><div><h3>Ingestion</h3><p>Reports enter from three channels: user app submissions, automated monitoring of verified Nigerian news outlets, and official agency feeds. Each is timestamped, geotagged, and assigned a source category on entry.</p></div></div>
     <div class="pipe-step"><div class="step-num">02</div><div><h3>Source Cross-Referencing</h3><p>We check every incoming report against existing data. If the same incident is reported by multiple independent sources — a news outlet, a user report, and a police statement — the confidence score rises automatically.</p></div></div>
     <div class="pipe-step"><div class="step-num">03</div><div><h3>Editorial Review</h3><p>High-severity incidents — kidnappings, terrorism, mass casualties — are reviewed by a human editor before the confidence level is raised above Medium. We do not fully automate life-safety information.</p></div></div>
     <div class="pipe-step"><div class="step-num">04</div><div><h3>Status Tracking</h3><p>Incidents are tracked as Ongoing, Developing, or Resolved. We update status as new information becomes available. Resolved incidents remain in the database but are excluded from active risk calculations.</p></div></div>
-    <div class="pipe-step"><div class="step-num">05</div><div><h3>Correction &amp; Retraction</h3><p>If a report is found to be false, exaggerated, or mislocated, it is corrected or removed with a public note. We do not silently delete errors. Users who submitted the report are notified where possible.</p></div></div>
+    <div class="pipe-step"><div class="step-num">05</div><div><h3>Correction &amp; Retraction</h3><p>If a report is found to be false, exaggerated, or mislocated, it is corrected or removed with a public note. We do not silently delete errors.</p></div></div>
   </div>
-
-  <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:44px 0 14px">Confidence Ratings</h2>
+  <h2 class="v-h2">Confidence Ratings Explained</h2>
   <div class="conf-grid">
-    <div class="conf-card" style="border-color:rgba(239,68,68,0.3)"><div class="conf-label" style="color:var(--red)">● Low</div><p>Single unverified user submission. No corroborating sources found yet. Treat as a heads-up, not confirmed fact.</p></div>
-    <div class="conf-card" style="border-color:rgba(245,158,11,0.3)"><div class="conf-label" style="color:var(--amber)">● Medium</div><p>Reported by at least one credible news source, or a user report corroborated by a second independent submission.</p></div>
-    <div class="conf-card" style="border-color:rgba(16,185,129,0.3)"><div class="conf-label" style="color:var(--green)">● High</div><p>Confirmed by multiple independent sources including at least one established Nigerian news outlet or official security statement.</p></div>
+    <div class="conf-card" style="border-color:rgba(239,68,68,0.3)"><div class="conf-label" style="color:var(--red)">● Low Confidence</div><p>Single unverified user submission. No corroborating sources found yet. Treat as a heads-up, not confirmed fact.</p></div>
+    <div class="conf-card" style="border-color:rgba(245,158,11,0.3)"><div class="conf-label" style="color:var(--amber)">● Medium Confidence</div><p>Reported by at least one credible news source, or a user report corroborated by a second independent submission.</p></div>
+    <div class="conf-card" style="border-color:rgba(16,185,129,0.3)"><div class="conf-label" style="color:var(--green)">● High Confidence</div><p>Confirmed by multiple independent sources including at least one established Nigerian news outlet or official security statement.</p></div>
   </div>
-
-  <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;color:var(--text);margin:44px 0 14px">Our Verified Sources</h2>
+  <h2 class="v-h2">Our Verified Sources</h2>
   <div class="sources-mini">
     <div class="src-item"><div class="src-abbr" style="background:#dc2626">P</div><span class="src-name">Punch Nigeria</span></div>
     <div class="src-item"><div class="src-abbr" style="background:#16a34a">V</div><span class="src-name">Vanguard</span></div>
@@ -258,23 +224,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     <div class="src-item"><div class="src-abbr" style="background:#166534">NEMA</div><span class="src-name">NEMA</span></div>
     <div class="src-item"><div class="src-abbr" style="background:#7f1d1d">DHQ</div><span class="src-name">Defence HQ</span></div>
   </div>
-  <p style="margin-top:10px"><a href="data-sources.html" style="color:var(--blue2);text-decoration:underline;font-size:14px">View full Data Sources breakdown →</a></p>
-
-  <div class="warn-box">
-    <h3>⚠ Known Limitations</h3>
-    <p>Despite our best efforts, not every incident will be reported to us, and not every report can be fully verified. We operate with the best available information, updated continuously. Always use this data alongside other sources — including local knowledge and official communications — when making safety decisions. In an emergency, call 112.</p>
-  </div>
-
+  <p style="margin-top:6px"><a href="data-sources.html" style="color:var(--blue2);text-decoration:underline;font-size:14px">View full Data Sources breakdown →</a></p>
+  <div class="warn-box"><h3>⚠ Known Limitations</h3><p>Despite our best efforts, not every incident will be reported to us, and not every report can be fully verified. We operate with the best available information, updated continuously. Always use this data alongside other sources when making safety decisions. In an emergency, call 112.</p></div>
 </div>
 
-<!-- ── CONTACT PANEL ── -->
+<!-- CONTACT -->
 <div class="tab-panel" id="panel-contact">
-  <div style="margin-bottom:36px">
+  <div style="margin-bottom:32px">
     <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px"><span style="display:block;width:20px;height:2px;background:var(--blue)"></span>Get in Touch</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;color:var(--text);line-height:1;margin-bottom:12px">We Read<br>Every Message.</h2>
-    <p style="color:var(--sub);font-size:15px;line-height:1.7;max-width:520px">Questions, partnerships, media enquiries, data corrections, or enterprise sales — we respond to every legitimate enquiry.</p>
+    <h2 class="c-h2">We Read<br>Every Message.</h2>
+    <p class="c-lead">Questions, partnerships, media enquiries, data corrections, or enterprise sales — we respond to every legitimate enquiry.</p>
   </div>
-  <div class="contact-grid">
+  <div class="contact-layout">
     <div>
       <div class="channel-list">
         <a href="mailto:hello@safestateng.com" class="channel"><div class="ch-icon" style="background:rgba(59,130,246,0.12)">📧</div><div><div class="ch-name">General Enquiries</div><div class="ch-detail">hello@safestateng.com</div></div><span class="ch-arrow">→</span></a>
@@ -286,45 +247,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
         <div class="rt-row"><span class="rt-label">General enquiries</span><span class="rt-val">2–3 business days</span></div>
         <div class="rt-row"><span class="rt-label">Enterprise / sales</span><span class="rt-val">Within 24 hours</span></div>
         <div class="rt-row"><span class="rt-label">Press &amp; media</span><span class="rt-val">Within 24 hours</span></div>
-        <div class="rt-row"><span class="rt-label">Privacy requests</span><span class="rt-val">Within 14 days</span></div>
+        <div class="rt-row"><span class="rt-label">Privacy requests</span><span class="rt-val">Within 14 days (legal)</span></div>
       </div>
-      <div class="emerg-box">
-        <h4>🚨 Not for Emergencies</h4>
-        <p>This contact page is not monitored for emergencies. If you are in danger, call <strong style="color:var(--text)">112</strong> immediately.</p>
-      </div>
+      <div class="emerg-box"><h4>🚨 Not for Emergencies</h4><p>If you are in danger, call <strong style="color:var(--text)">112</strong> immediately. This contact page is not monitored for emergencies.</p></div>
     </div>
-
     <div class="form-card">
       <h2>Send a Message</h2>
       <p class="form-sub">We'll reply to the email address you provide.</p>
       <div id="contactForm">
-        <div class="field"><label>Your Name *</label><input type="text" id="fname" placeholder="Chukwuemeka Obi"></div>
+        <div class="field"><label>Your Name *</label><input type="text" id="fname" placeholder="e.g. Chukwuemeka Obi"></div>
         <div class="field"><label>Email Address *</label><input type="email" id="femail" placeholder="you@example.com"></div>
         <div class="field"><label>Subject *</label>
-          <select id="fsubject">
-            <option value="" disabled selected>Select a topic…</option>
-            <option>General Question</option>
-            <option>Enterprise / Partnership</option>
-            <option>Data Correction Request</option>
-            <option>Press / Media Enquiry</option>
-            <option>Privacy Request</option>
-            <option>Bug Report</option>
-            <option>Other</option>
-          </select>
+          <select id="fsubject"><option value="" disabled selected>Select a topic…</option><option>General Question</option><option>Enterprise / Partnership</option><option>Data Correction</option><option>Press / Media</option><option>Privacy Request</option><option>Bug Report</option><option>Other</option></select>
         </div>
         <div class="field"><label>Message *</label><textarea id="fmessage" placeholder="Tell us what you need…"></textarea></div>
-        <button type="button" class="submit-btn" onclick="submitForm()">Send Message →</button>
+        <button type="button" class="submit-btn" id="submitBtn">Send Message →</button>
       </div>
-      <div class="success-msg" id="successMsg">
-        <div class="icon">✅</div>
-        <h3>Message Sent</h3>
-        <p>We'll reply to your email within our standard response time.</p>
-      </div>
+      <div class="success-msg" id="successMsg"><span class="s-icon">✅</span><h3>Message Sent</h3><p>We'll reply within our standard response time.</p></div>
     </div>
   </div>
 </div>
 
-<!-- Footer -->
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-brand">
     <a class="nav-logo" href="index.html" style="display:inline-flex;margin-bottom:4px">
@@ -333,9 +277,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     </a>
     <p>Nigeria's security intelligence platform. Empowering individuals and organisations with real-time awareness across all 36 states.</p>
   </div>
-  <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html#incident-feed">Incident Feed</a></li><li><a href="features.html#route-checker">Route Checker</a></li><li><a href="features.html#missing-persons">Missing Persons</a></li><li><a href="features.html#news-headlines">News Headlines</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
-  <div class="footer-col"><h4>Enterprise</h4><ul><li><a href="enterprise.html#api-access">API Access</a></li><li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li><li><a href="enterprise.html#data-exports">Data Exports</a></li><li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li><li><a href="enterprise.html#contact-sales">Contact Sales</a></li></ul></div>
-  <div class="footer-col"><h4>Company</h4><ul><li><a href="about-us.html">About</a></li><li><a href="about-us.html#verify" onclick="switchTab('verify');return false;">How We Verify</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="about-us.html#contact" onclick="switchTab('contact');return false;">Contact</a></li></ul></div>
+  <div class="footer-col"><h4>Product</h4><ul>
+    <li><a href="features.html#incident-feed">Incident Feed</a></li>
+    <li><a href="features.html#route-checker">Route Checker</a></li>
+    <li><a href="features.html#missing-persons">Missing Persons</a></li>
+    <li><a href="features.html#news-headlines">News Headlines</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+  </ul></div>
+  <div class="footer-col"><h4>Enterprise</h4><ul>
+    <li><a href="enterprise.html#api-access">API Access</a></li>
+    <li><a href="enterprise.html#team-dashboard">Team Dashboard</a></li>
+    <li><a href="enterprise.html#data-exports">Data Exports</a></li>
+    <li><a href="enterprise.html#sla">SLA &amp; Uptime</a></li>
+    <li><a href="enterprise.html#contact-sales">Contact Sales</a></li>
+  </ul></div>
+  <div class="footer-col"><h4>Company</h4><ul>
+    <li><a href="about-us.html" id="fl-about">About</a></li>
+    <li><a href="about-us.html" id="fl-verify">How We Verify</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="disclaimer.html">Disclaimer</a></li>
+    <li><a href="about-us.html" id="fl-contact">Contact</a></li>
+  </ul></div>
 </footer>
 <div class="footer-bottom">
   <p>© 2026 SafeStateNG. Built in Nigeria 🇳🇬</p>
@@ -343,38 +306,55 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 </div>
 
 <script>
+// ── Single source of truth for switching tabs ──
 function switchTab(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  document.getElementById('panel-' + id).classList.add('active');
-  // Update page title
-  const titles = {about:'About', verify:'How We Verify', contact:'Contact'};
-  document.title = titles[id] + ' — SafeStateNG';
+  ['about','verify','contact'].forEach(function(t) {
+    document.getElementById('tab-' + t).classList.toggle('active', t === id);
+    document.getElementById('panel-' + t).classList.toggle('active', t === id);
+  });
+  var titles = {about:'About',verify:'How We Verify',contact:'Contact'};
+  document.title = (titles[id] || 'About') + ' — SafeStateNG';
+  history.replaceState(null,'','#' + id);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// Check URL hash on load to open correct tab
-window.addEventListener('DOMContentLoaded', () => {
-  const hash = window.location.hash.replace('#','');
-  if (['verify','contact'].includes(hash)) switchTab(hash);
+// Tab buttons
+['about','verify','contact'].forEach(function(id) {
+  document.getElementById('tab-' + id).addEventListener('click', function(){ switchTab(id); });
 });
 
-function submitForm() {
-  const fields = ['fname','femail','fsubject','fmessage'];
-  let ok = true;
-  fields.forEach(id => {
-    const el = document.getElementById(id);
+// Nav "Contact" button
+document.getElementById('navContactBtn').addEventListener('click', function(){ switchTab('contact'); });
+
+// "Get in touch" inline button on About panel
+document.getElementById('gotoContact').addEventListener('click', function(){ switchTab('contact'); });
+
+// Footer links (same-page)
+document.getElementById('fl-about').addEventListener('click',   function(e){ e.preventDefault(); switchTab('about');   });
+document.getElementById('fl-verify').addEventListener('click',  function(e){ e.preventDefault(); switchTab('verify');  });
+document.getElementById('fl-contact').addEventListener('click', function(e){ e.preventDefault(); switchTab('contact'); });
+
+// Contact form
+document.getElementById('submitBtn').addEventListener('click', function() {
+  var ok = true;
+  ['fname','femail','fsubject','fmessage'].forEach(function(id) {
+    var el = document.getElementById(id);
     if (!el.value.trim()) {
       el.style.borderColor = '#ef4444';
-      el.addEventListener('input', () => el.style.borderColor = '', {once:true});
+      el.addEventListener('input', function(){ el.style.borderColor=''; }, {once:true});
       ok = false;
     }
   });
   if (!ok) return;
   document.getElementById('contactForm').style.display = 'none';
-  document.getElementById('successMsg').style.display = 'block';
-}
+  document.getElementById('successMsg').style.display  = 'block';
+});
+
+// ── Run on load — read hash and open correct tab ──
+(function() {
+  var hash = (window.location.hash || '').replace('#','').toLowerCase().trim();
+  switchTab(['verify','contact'].indexOf(hash) !== -1 ? hash : 'about');
+})();
 </script>
 </body>
 </html>
